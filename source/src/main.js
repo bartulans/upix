@@ -14,14 +14,6 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const onScroll = (fn) => { let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(); }); } }, { passive: true }); addEventListener('resize', fn); fn(); };
 
-/* ---------- local time label (Novi Sad) ---------- */
-{
-  const el = document.querySelector('.locale-time');
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Belgrade', hour: '2-digit', minute: '2-digit', hour12: true });
-  const tick = () => { el.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 15000);
-}
-
 /* ---------- letter roll links ---------- */
 document.querySelectorAll('.roll').forEach((a) => {
   const t = a.textContent;

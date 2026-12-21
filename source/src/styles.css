@@ -58,8 +58,6 @@ h1,h2,h3{margin:0}
 .nav a,.menu-toggle{font-size:14px;font-weight:700;letter-spacing:.02em;line-height:16px;text-transform:uppercase}
 .menu-toggle{display:none;grid-column:11/span 2;justify-self:end;background:none;border:0;padding:6px 0 6px 16px;margin-top:-4px;min-height:44px;cursor:pointer}
 .site-header a:focus-visible,.menu-toggle:focus-visible{outline-color:#fff}
-.locale{position:fixed;right:var(--m);bottom:24px;z-index:40;margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;pointer-events:none;font-variant-numeric:tabular-nums}
-.locale-city{color:#999}
 
 /* ---------- menu overlay (below 1200px) ---------- */
 .menu{position:fixed;inset:0;z-index:30;background:var(--ink);color:#fff;display:grid;grid-template-rows:1fr auto;padding:96px var(--m) 28px;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease-io)}
@@ -262,7 +260,6 @@ h1,h2,h3{margin:0}
   .foot-logo{width:100%}
   .foot-base{padding-right:0;row-gap:4px;margin-bottom:40px}
   .foot-base .label:first-child,.foot-city{grid-column:1/-1}
-  .locale{display:none}
   .intro-brand{display:inline}
 }
 @media (max-width:420px){
@@ -360,8 +357,6 @@ h1,h2,h3{margin:0}
   /* cards pass under a white band instead of being colour-inverted through the header */
   body.route-work .site-header{mix-blend-mode:normal;color:var(--ink);padding-bottom:40px;background:linear-gradient(#fff 0,#fff 58%,rgba(255,255,255,0))}
   body.route-work .site-header a:focus-visible,body.route-work .menu-toggle:focus-visible{outline-color:var(--ink)}
-  body.route-work .locale{mix-blend-mode:normal;color:var(--ink);background:#fff;padding:6px 10px;margin:0 -10px -6px 0;border-radius:2px}
-  body.route-work .locale-city{color:var(--muted)}
 }
 
 /* ---------- case study template (Möbius project-page rhythm on the 12-column grid) ---------- */

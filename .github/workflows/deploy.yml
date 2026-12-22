@@ -1,0 +1,39 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Upload site
+        env:
+          SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USER }}
+        run: |
+          for v in SSH_KEY SSH_HOST SSH_USER; do
+            [ -n "${!v}" ] || { echo "::error::Missing repository secret for $v"; exit 1; }
+          done
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy)
+          # No --delete: files that exist only on the server are left alone.
+          # --checksum: checkout resets file times, so compare contents instead.
+          rsync -rlz --checksum --itemize-changes \
+            --exclude .DS_Store --exclude /full-site.html \
+            -e "ssh -i ~/.ssh/deploy -p 18765 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
+            site/ "$SSH_USER@$SSH_HOST:www/upix.rs/public_html/"

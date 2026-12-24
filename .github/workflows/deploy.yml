@@ -49,3 +49,15 @@ jobs:
             --exclude .DS_Store --exclude /full-site.html \
             -e "ssh $ssh_opts" \
             site/ "$SSH_USER@$SSH_HOST:www/upix.rs/public_html/"
+          # SiteGround keeps pages in its dynamic cache for up to 12 hours: clear it for this domain, with the same call as
+          # SiteGround's own Speed Optimizer plugin. A failure only warns: the files are already in place.
+          ssh $ssh_opts "$SSH_USER@$SSH_HOST" php <<'PHP' || echo "::warning::The SiteGround cache was not cleared: flush it in Site Tools > Speed > Caching."
+          <?php
+          $s = @stream_socket_client('unix:///chroot/tmp/site-tools.sock', $no, $err, 5);
+          if (!$s) { fwrite(STDERR, "no Site Tools socket\n"); exit(1); }
+          stream_set_timeout($s, 20);
+          fwrite($s, json_encode(['api' => 'domain-all', 'cmd' => 'update', 'params' => ['flush_cache' => '1', 'id' => 'upix.rs', 'path' => '/(.*)'], 'settings' => ['json' => 1]], JSON_FORCE_OBJECT) . "\n");
+          $r = json_decode((string) fgets($s, 32768), true);
+          if (!is_array($r) || isset($r['err_code'])) { fwrite(STDERR, "cache not cleared\n"); exit(1); }
+          echo "SiteGround cache cleared\n";
+          PHP

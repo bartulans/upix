@@ -1,17 +1,32 @@
-# UPIX website preview (v0.7, 8 Dec 2026): Home + Work + Minglo and Evol case studies + Studio
+# UPIX website source (v0.28.2, 17 Dec 2026, plus local changes from 21 Dec 2026)
 
-Home (Hero, Statement, Selected Work, Showreel, Contact, Footer), Work (#/work), the Minglo (#/work/minglo) and Evol. (#/work/evol) case studies and Studio (#/studio). Not production-ready.
+Home (Hero, Statement, Selected Work, Showreel, Contact, Footer), Work (/work/), 17 case studies (/work/<id>/) and Studio (/studio/), each a prerendered HTML page. Live at https://upix.rs/: a push to main that changes site/ deploys it (.github/workflows/deploy.yml).
+The heading above originally read "v0.7, 8 Dec 2026"; the changelog below runs from v0.2 to v0.28.2.
 
 ## Run
-    npm install
-    npm run dev        # local dev server
-    ./build.sh         # injects the original logo shapes into index.html, builds to dist/ (relative paths)
+    npm ci              # first time
+    npm run dev         # local dev server, http://localhost:5173, reloads on save
+    npm run build       # builds to dist/ (relative paths)
+    npm run build:live  # production build to dist-live/ (indexable, robots.txt, sitemap.xml, .htaccess, api/contact.php)
+    npm run check:site  # compares dist-live/ with ../site
+    npm run build:site  # builds and replaces ../site
+`vite.config.js` generates index.html from index.template.html: it injects the original logo shapes and
+normalises line endings to LF. This is the Node port of the former Python step, so Python is no longer needed.
+See ../CLAUDE.md for current project rules. The changelog below is history: recount case studies from src/data.js.
 
 ## Structure
-- index.template.html  source markup (logo placeholder; build.sh writes index.html)
+- index.template.html  source markup (logo placeholder; vite.config.js writes index.html, git-ignored)
+- vite.config.js       logo injection + dev/preview ports
+- scripts/             compare-site.mjs (dist-live vs ../site), publish-site.mjs (dist-live -> ../site), readability.mjs (Flesch)
 - src/styles.css       tokens, layout, responsive rules, reduced-motion rules
-- src/main.js          nav letter roll, menu, local time, hero stack entrance + cursor, scroll-assembled statement, work grid, showreel montage, form
-- src/data.js          projects and showreel frames (with hold times)
+- src/render.js        markup of every page as strings, shared by the browser and the build (no DOM access)
+- src/pages.js         complete HTML page per route: head, structured data, 404, sitemap (build and dev server only)
+- server/              contact form endpoint, example settings, .htaccess and the hosting setup guide (README.md)
+- src/main.js          router, nav letter roll, menu, header auto-hide, hero controls, statement fill, type band, Selected Work, Work canvas, case template, Studio, form
+- src/reel.js          Showreel "Six Sides": the full-screen hero (v0.28, hero since 21 Dec)
+- src/*-brand.js       original vector paths: ae (AERO), pw (Priority), rt (Rentimo), cp (CAAPA), ev (Evol.)
+- src/seo.js           title and description of every route
+- src/data.js          projects, homeOrder, nextMap, workTile/workSlots/workList, caseStudies, team, capabilities
 - public/assets/       self-hosted Inter variable font, UPIX logo SVG, WebP images
 - ASSETS.md            source and rights status of every image
 
@@ -19,9 +34,9 @@ Home (Hero, Statement, Selected Work, Showreel, Contact, Footer), Work (#/work),
 Build only: Vite 6.3.5. No runtime libraries. Font: Inter (SIL OFL), self-hosted.
 
 ## Known gaps
-- Contact form is not connected to any endpoint; it validates and shows an honest "not sent" state.
+- Contact form posts to /api/contact.php. It works once the settings file exists on the server (server/README.md); the preview has no endpoint and shows the email fallback.
 - Images are re-captured from upix.rs / minglo.app at max 1600px; replace with originals from Figma.
-- Budget ranges and timeline options in the form are placeholders to confirm.
+- Budget options (USD, confirmed 24 Dec 2026) are listed in index.template.html and in BUDGETS in server/contact.php: change both together. Timeline options are placeholders to confirm.
 
 ## v0.2 changes
 - Original UPIX logo vector (logo_final.svg) replaces the traced version; favicon rebuilt from it.
@@ -32,7 +47,7 @@ Build only: Vite 6.3.5. No runtime libraries. Font: Inter (SIL OFL), self-hosted
 - Location: Novi Sad, Serbia only.
 
 ## v0.3: Work page
-- Route: index.html#/work (hash routing keeps the preview a static, single-file build). Home is #/; home section anchors (#studio, #contact...) still work from any page.
+- Route: /work/ (real addresses since 24 Dec 2026; the #/work links in the version notes below are the old form and redirect).
 - Desktop (>=1200px): fixed oversized "Work" title; 12 project cards on a 2600x2300 tile that repeats endlessly; pan with wheel/trackpad (both axes), drag with inertia, or arrow keys on the focused canvas. Hover: cursor circle + project name rising letter by letter.
 - Tablet and mobile (<1200px): single-column list, one entry per project with name and sector.
 - Each project appears twice on the canvas with two different existing images; no new visuals were made.
@@ -225,3 +240,37 @@ Layout follows the Möbius studio page: sticky display title ("We are / UPIX") w
 - Brand composition from the original logo vectors in `src/rt-brand.js` (Figma UPIX Portfolio 69:857-869, B1 2716:3735).
 - Presentation copies retouched (originals untouched): lorem under Competitors and in the pricing screen removed, Chinese placeholder labels on the radar removed, Demond/Precentile/AGRESIVE/BEADS corrected.
 - All scroll effects are off with reduced motion.
+
+## v0.20.1 – v0.28.2 (16–17 Dec 2026)
+Not recorded in this file at the time. Reconstructed from the cloud handover (`docs/briefs/08_Cloud_Project_Handover.md`,
+sections 5, 7 and 12) and checked against the code on 21 Dec 2026. For approval status see
+`docs/briefs/07_Design_Decisions.md`; this changelog records content only.
+- v0.20.1 (16 Dec): Turkombi stationery replaced by the full stationery mockup supplied by Stefan (site only; Figma T05 not synced).
+- v0.25 (17 Dec): CAAPA case `#/work/caapa` (cover B Monogram). New blocks `construct` (sticky logo construction in
+  4 steps), `screen` (homepage scrolling inside a laptop by stops, route strands draw), `phones` (three screens in
+  sequence). Original vectors in `src/cp-brand.js`.
+- v0.26 (17 Dec): AERO rebuilt (iteration 3 "The network is a lattice", cover A); new blocks `lattice`, `band`, `cols`;
+  `src/ae-brand.js`. Work page curated to one cover per project: `workTile` 3840×2100, 18 slots, colour-balanced,
+  virtualised pool with time-based physics, focus recentring only on `:focus-visible`. Home Selected Work limited to five.
+- v0.27 (17 Dec): Hero stack refreshed (front to back EVOL, NLINE, OWN, ACS). Selected Work set to NLINE, Equation,
+  EVOL, Minglo, NAP. Evol. shows the whole winged bull everywhere (new cover, card and hero masters; `src/ev-brand.js`).
+- v0.28 (17 Dec): Showreel "Six Sides" (`src/reel.js`): one continuous 32 s loop drawn from original vectors and
+  approved exports, Pause, reduced-motion stills with prev/next. Next Project is a curated `nextMap` with reason
+  labels, a 3:4 thumb and an arrow; the whole block is a link.
+- v0.28.1 (17 Dec): Minglo cover hexagon fix using the old path (superseded by v0.28.2).
+- v0.28.2 (17 Dec): Minglo cover and `card-port` rebuilt with a computed regular pointy-top hexagon, the original event
+  photo and the wordmark. The Figma master 9179:27417 still holds the old distorted hexagon.
+- Removed files of v0.24–v0.28.2 are backed up locally in `archive/upix-homepage/unused-assets-v0.24` … `v0.28.2`.
+
+## Local changes (21 Dec 2026)
+- Novi Sad local-time label removed from the hero (Boris, `c357ad4`).
+- Large UPIX logo removed from the hero; a screen-reader-only "UPIX" h1 remains (Stefan, `07432bd`).
+- Build moved to Node (`vite.config.js`, `scripts/`); assets live in `public/assets`; `copy-assets.bat` removed.
+- Homepage refinement (Stefan's direction): the hero is now the full-screen Showreel (`src/reel.js` rewritten: stage
+  1080 units high and as wide as the screen, scenes recomposed per aspect ratio with portrait layouts, tone timeline
+  for copy contrast, Play/Pause, in-view and visible-tab playback, reduced-motion still). Hero card stack removed.
+  The old Showreel section became a typographic band; the Showreel nav, menu and footer links are removed. The header
+  hides before the footer and returns on scroll up. "upix" is lowercase in all visible copy. All copy, including
+  `data.js`, was rewritten for readability (`scripts/readability.mjs`, overall Flesch 61.9 -> 79.9).
+- Animation controls (24 Dec 2026): the per-block Pause/Play buttons described above are gone. One focus-only "Pause animations" button
+  after the skip link stops all continuous motion (`motion` in `src/main.js`, event `upix:motion`).

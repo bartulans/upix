@@ -1,0 +1,13 @@
+// OceanX brand modules: original vectors of frame 4001:1991 (Figma "OceanX Copy"), each moved to its own origin
+// (translate only, geometry untouched). STEP is the original offset between two corner arrows on the 45° diagonal
+// (4001:1998 to 4001:1999); ARROW_AT the original offset from the last corner arrow to the big arrow (4001:2004).
+export const OX_BLUE = '#015471';
+export const OX_TEAL = '#0EC8DD'; // sampled from the identity export (symbol globe), not from a style
+export const OX_STEP = [208.1, -214.32];
+export const OX_ARROW_AT = [194.8, -264.08];
+// X module 4001:2001 (215 x 215)
+export const OX_CROSS = { o: [802, 115], d: 'M1017 267.006L972.062 222.187L1017 177.387V115H986.773H954.86L909.922 159.819L865.003 115H833.07H802V145.538V159.663V177.387L846.938 222.187L802 267.006V285.357V298.836V330H846.761L846.781 329.98H864.474L909.392 285.161L954.33 329.98H972.788L972.807 330H1017V267.006Z' };
+// corner arrow 4001:1999 (196 x 196)
+export const OX_CORNER = { o: [1460.21, 331.081], d: 'M1655.66 331.371L1567.86 331.094L1504.58 331.081L1482.09 353.568L1460.21 375.448L1481.78 397.01L1491.75 406.983L1504.26 419.498L1567.54 419.484V482.775L1580.5 495.732L1590.02 505.249L1612.02 527.253L1643.54 495.732V495.704L1656 483.245L1655.99 419.967L1655.66 331.371Z' };
+// big arrow 4001:2004 (266 x 265)
+export const OX_ARROW = { o: [1655, 67], d: 'M1921 332V67H1655V144.655L1765.78 144.075L1655.02 255.384V277.82L1655 277.844V332H1696.63H1710.23H1732.96L1843.14 221.948L1842.68 332H1921Z' };

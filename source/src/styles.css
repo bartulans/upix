@@ -60,6 +60,8 @@ p,li,figcaption,dd,blockquote,.hero-intro{text-wrap:pretty}
 /* ---------- header (difference blend keeps it legible on any section) ---------- */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:40;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;padding:32px var(--m) 0;color:#fff;mix-blend-mode:difference;pointer-events:none;transition:transform .55s var(--ease),opacity .4s var(--ease),visibility 0s}
 .site-header>*{pointer-events:auto}
+/* as wide as the window with its scrollbar, whose space (--sbw, main.js) is always kept free: no shift between pages */
+.js .site-header{right:auto;width:100vw;padding-right:calc(var(--m) + var(--sbw,0px))}
 /* case studies: each item takes white or ink from what is under it (hdTone in main.js) */
 .site-header.hd-auto{mix-blend-mode:normal}
 .site-header.hd-auto :is(.brand,.nav a,.menu-toggle){transition:color .45s var(--ease)}

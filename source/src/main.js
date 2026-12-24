@@ -13,6 +13,14 @@ import { SITE, seo, pathOf } from './seo.js';
 import { env, IMG, esc, coverImg, coverBox, CX, homeGrid, workListHtml, processHtml, capabilitiesHtml, featuredHtml, renderCase, NV_NET } from './render.js';
 
 const root = document.documentElement;
+// the scrollbar's width (0 where it lies over the page): the header keeps that space on every page, so its items stay
+// put when a page has no scrollbar (Work, the open menu). Measured again on resize, because zoom changes it
+const scrollbar = () => {
+  const o = document.createElement('div'); o.style.cssText = 'position:absolute;top:-99px;width:50px;height:50px;overflow:scroll;visibility:hidden';
+  const i = o.appendChild(document.createElement('div')); document.body.append(o);
+  root.style.setProperty('--sbw', `${+(o.getBoundingClientRect().width - i.getBoundingClientRect().width).toFixed(3)}px`); o.remove();
+};
+scrollbar(); addEventListener('resize', scrollbar);
 root.classList.add('js');
 // the page arrives with its own view in place and the other views as inert templates (pages.js): unpack them
 document.querySelectorAll('template[data-view]').forEach((t) => t.replaceWith(t.content));

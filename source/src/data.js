@@ -468,7 +468,6 @@ export const caseStudies = {
       { type: 'text', n: 7, h: 'Their brand on the door.', p: 'Each event runs Minglo under its own brand. The logo, banner, colours and sponsors change. The matching and scheduling engine stays the same. Here, one screen is shown in three live brands.' },
       { type: 'image', layout: 'full', img: M('whitelabel', [[800, 400], [1280, 640], [1920, 960]]), alt: 'The same Minglo participants screen shown under three different event brands' },
     ],
-    credits: 'Design and development by upix: product design, organiser web platform, attendee apps for iOS and Android, and the marketing website.',
     next: 'evol',
   },
   evol: {
@@ -495,7 +494,6 @@ export const caseStudies = {
       { type: 'text', n: 7, h: 'On the road.', p: 'The brand also runs on vans, outdoor signs and a full set of stationery.' },
       { type: 'image', layout: 'full', img: E('applications', [[800, 450], [1280, 720], [1920, 1080]]), alt: 'Evol. brand applications: a branded van under an overpass, a city light poster, van side and rear views, and a burgundy and yellow stationery set' },
     ],
-    credits: 'Design and development by upix: brand identity, graphic design and social content, and the design and development of evolcargo.com, including its later versions.',
     next: 'own',
   },
   own: {
@@ -528,7 +526,6 @@ export const caseStudies = {
       { type: 'text', n: 6, h: 'What it does, card by card.', p: 'On the Own.Assistant page, a dark band lists what the assistant does. Each card holds one idea: fast answers, live data or routine work. A small green icon leads each card, and the text stays short.', side: 'right' },
       { type: 'cards', theme: 'own', items: [1, 2, 3].map((i) => O(`cap-${i}`, [[307, 296], [614, 592]])), alt: 'Three Own.Assistant capability cards on green: Instant, Accurate Answers; Always Up to Date; Automated Work and Tasks', caption: 'Capability cards from the Own.Assistant page' },
     ],
-    credits: 'Design by upix: brand identity and product lockups, graphic language, campaign graphics and the design of the own.solutions website.',
     next: 'nordix',
   },
   nordix: {
@@ -549,7 +546,6 @@ export const caseStudies = {
       { type: 'text', n: 4, h: 'From feed to inbox.', p: 'Sign-ups opened with a campaign built on one image. It puts the Stockholm skyline under a blue slash. The email invite turns the event plan into five reasons to come. Each one has its own colour.', side: 'right' },
       { type: 'image', layout: 'full', img: N('digital', [[800, 517], [1280, 827], [1920, 1240]]), alt: 'The Registration Now Open campaign visual with the Stockholm skyline beside the Nordix invitation email with its Why Attend? cards', caption: 'Registration campaign and invitation email, 2025' },
     ],
-    credits: 'Design by upix: logo and visual identity, geometric pattern system, campaign graphics, print and event material, email design and event screens.',
     next: 'nettvia',
   },
   nettvia: {
@@ -575,7 +571,6 @@ export const caseStudies = {
       { type: 'text', n: 6, h: 'A page with a face.', p: 'The About page tells the story through one person, a freight forwarder in Hamburg. That makes the problem feel real and specific. Vision and mission follow in two panels, one navy and one violet. They are built from the same round shapes as the links.', side: 'right' },
       { type: 'image', layout: 'wide', img: V('about', [[800, 733], [1280, 1173], [1920, 1760]]), alt: 'The About page design: Freight Forwarders are stuck in an inefficient payments mess, beside a curved portrait, with the navy Vision and violet Mission panels below', caption: 'About page design' },
     ],
-    credits: 'Design by upix: logo and visual identity, link pattern, design guide, stationery and social templates, and the design of the Nettvia website (homepage and About page). The tote, event screen, poster and business card visuals are mockup renders showing the identity in use.',
     next: 'equation',
   },
   equation: {
@@ -597,7 +592,6 @@ export const caseStudies = {
       { type: 'text', n: 5, h: 'One system, many rooms.', p: 'Further down, the same block repeats with a new project each time. The photos move from warm wood and leather to cool glass. The copper shape and the navy band keep the rhythm. So a long page of very different interiors still reads as one brand.' },
       { type: 'image', layout: 'wide', img: Q('retail', [[800, 570], [1280, 912], [1920, 1368]]), alt: 'Two project blocks from the Retail Design page design, Berluti and Chanel, each with full-width photographs and a copper shape carrying the project name', caption: 'Website design: project blocks. Photography: Equation' },
     ],
-    credits: 'Design by upix: logo and visual identity, custom lettering, colour and type system, base grid and pattern, brand guide, and the design of the Equation website. Architecture, interiors, exhibitions and photography: Equation.',
     next: 'aero',
   },
   aero: {
@@ -644,7 +638,6 @@ export const caseStudies = {
       ], caption: 'Website design: homepage, assembly microsite and membership' },
       { type: 'image', layout: 'full', img: A('agm', [[1280, 787], [1440, 885], [1920, 1180]]), alt: 'The Mallorca Assembly page of the AERO website design: Built around what matters, with the venue, dates and registration', caption: 'Website design: The Mallorca Assembly page' },
     ],
-    credits: 'Design by upix: logo and visual identity, modular pattern, launch campaign for social media, market report design, event branding for The Mallorca Assembly 2026 including screens, welcome wall and lanyard, and the design of the AERO website. The report, welcome wall and lanyard are shown as presentation mockups. Aircraft, venue and location photography used in the designs is not upix work. Web pages captured from aerolog.net in March 2026.',
     next: 'napprive',
   },
   napprive: {
@@ -668,7 +661,6 @@ export const caseStudies = {
       { type: 'text', n: 6, h: 'Lines that hold the page.', p: 'Lower on the same page, the site turns to deep green. Sectors are listed as a quiet, numbered index. The platform is explained one step at a time beside a copper arch. The page ends on one serif sentence over the concentric lines that run through the whole system.', side: 'right' },
       { type: 'image', layout: 'full', img: P('closing', [[800, 665], [1280, 1065], [1920, 1597]]), alt: 'Deep green sections of The Investment Club page design: What We Look For as a numbered list of sectors, How the Platform Works with a copper arch, and the closing line Capital opens the door. Our community helps build what comes next. over faint concentric lines', caption: 'Website design: The Investment Club, closing sections' },
     ],
-    credits: 'Design by upix: website design (homepage and inner pages), brand applications and event agenda materials. The NAP Privé mark builds on the Neutral Air Partner symbol. Photography used in the designs is not upix work.',
     next: 'acs',
   },
   acs: {
@@ -689,7 +681,6 @@ export const caseStudies = {
       { type: 'text', n: 5, h: 'Quiet paper, loud edges.', p: 'The stationery stays mostly white, so letters are easy to write and read. The brand lives at the edges. The line pattern rises from the bottom of the letterhead and envelope. The back of the card and the envelope flap turn raspberry.', side: 'right' },
       { type: 'image', layout: 'wide', img: C('stationery', [[800, 542], [1280, 867], [1920, 1300]]), alt: 'ACS stationery: a white and a red business card, an envelope with a raspberry line pattern along its lower edge, the back of an envelope with a red patterned flap, and a letterhead with the same pattern at the bottom', caption: 'Stationery' },
     ],
-    credits: 'Design by upix: logo and visual identity, pattern system, icon set, brand guide, social media templates, stationery and the design of the ACS website. The stationery is shown as a mockup. Photography used in the designs is not upix work.',
     next: 'oceanx',
   },
   oceanx: {
@@ -713,7 +704,6 @@ export const caseStudies = {
       { type: 'text', n: 4, h: 'Kuala Lumpur in yellow.', p: 'For the Annual General Meeting in Kuala Lumpur, we kept the blue and made the background a warm yellow. The tote bag has the city skyline on one side. The other side shows the symbol, cropped large.', side: 'right' },
       { type: 'image', layout: 'full', img: X('tote', [[800, 500], [1280, 800], [1920, 1200]]), alt: 'Tote bag artwork on yellow: the Kuala Lumpur skyline in OceanX blue with #KUL2023 on one side, and a large crop of the OceanX symbol on the other', caption: 'Tote bag artwork for the Kuala Lumpur AGM, 2023' },
     ],
-    credits: 'Design by upix: visual identity, graphic system and brand motion, the homepage redesign, invitation designs and event materials for the Kuala Lumpur AGM. Photography used in the website and invitations is not upix work; event and partner logos belong to their owners.',
     next: 'nap',
   },
   nap: {
@@ -738,7 +728,6 @@ export const caseStudies = {
         { img: NP('event-promo', [[640, 322], [1160, 583]]), x: 1260, y: 430, w: 580, alt: 'OPENAP Asia 2025 promo banner: 9th Annual Global Meeting, #OPENAP25THAI, 23 to 27 February 2025, Khao Lak, Thailand, over the coast from above' },
       ], caption: 'OPENAP Asia 2025: save-the-date display, welcome screen and promo banner' },
     ],
-    credits: 'Design by upix: the Neutral Air Partner brand ecosystem with its network identities and patterns, the design of neutralairpartner.com and the network websites, the DISCOVER campaign, press and communication templates, and OPENAP Asia 2025 event materials. Photography and campaign imagery are not claimed as upix work; partner, sponsor and association logos belong to their owners.',
     next: 'rechocolize',
   },
   rechocolize: {
@@ -761,7 +750,6 @@ export const caseStudies = {
       { type: 'text', n: 4, h: 'On a phone, the scene becomes a stack.', p: 'On mobile, the slider turns into one long scroll. Each flavour keeps its title and bar side by side at the top. Then the taste note, the serving and the cocoa figures follow in a single column.', side: 'right' },
       { type: 'image', layout: 'full', img: RC('mobile', [[800, 542], [1280, 867], [1920, 1300]]), alt: 'Three mobile screens of rechocolize.com on a gold swirl pattern: the opening screen with a glass of hot chocolate being stirred, the Stevia scene and the Dark Orange scene with taste note, serving photo and 52% cocoa', caption: 'rechocolize.com on mobile' },
     ],
-    credits: 'Design and development by upix: the rechocolize.com website. Packaging and product photography are shown as the brand\'s own materials, the starting point for the website, and are not claimed here as upix work.',
     next: 'turkombi',
   },
   turkombi: {
@@ -780,7 +768,6 @@ export const caseStudies = {
       { type: 'image', layout: 'wide', img: TK('office', [[800, 496], [1280, 793], [1920, 1190]]), alt: 'A render of an office meeting room: the Turkombi symbol and wordmark applied in vinyl across a glass partition wall, with a conference table visible through the glass', caption: 'Office branding' },
       { type: 'image', layout: 'wide', img: TK('stationery', [[800, 534], [1280, 854], [1920, 1281]]), alt: 'A Turkombi stationery mockup: a dark letterhead and a brand-green letterhead, a matching envelope, two business cards and pencils, each carrying the symbol and wordmark', caption: 'Stationery' },
     ],
-    credits: 'Brand identity by upix: the elongated symbol, wordmark and visual identity for Turkombi. The vehicle, office and stationery visuals are render mockups demonstrating the identity’s application, not upix photography. No website was designed for this project.',
     next: 'nline',
   },
   nline: {
@@ -817,7 +804,6 @@ export const caseStudies = {
         { img: NL('web-3', [[800, 400], [1280, 640], [1600, 800]]), alt: 'NLINE website hero: EXW rates for 60 places in China, with a glowing map of China and a Get quote button' },
       ], caption: 'Website hero slides' },
     ],
-    credits: 'Design by upix: brand identity, social media and Instagram story templates, and website design for NLINE. Photography inside the posts and the key visual is the client’s material and is not claimed as upix photography.',
     next: 'priority',
   },
   priority: {
@@ -882,7 +868,6 @@ export const caseStudies = {
       { type: 'text', n: 6, h: 'Straight to the people.', p: 'The website design opens on Priority’s own people and planes, not stock images. They are framed by the angled cut that runs through the whole site. The company’s key figures sit right below.', side: 'right' },
       { type: 'image', layout: 'wide', img: PW('web', [[800, 538], [1280, 860], [1920, 1290]]), alt: 'Priority Worldwide homepage design: Welcome to Priority Worldwide above a photograph of a staff member in an Emergency Response vest beside an aircraft at sunset, with four key figures below', caption: 'Homepage design' },
     ],
-    credits: 'Design by upix: brand identity and logo system, social media campaigns and website design for Priority Worldwide. The photographs of the team and the relief cargo, and the photographs used inside the posts, are the client’s material and are not claimed as upix photography. The website is shown as upix’s design.',
     next: 'rentimo',
   },
   rentimo: {
@@ -916,7 +901,6 @@ export const caseStudies = {
       { type: 'text', n: 6, h: 'Pricing that follows demand.', p: 'Dynamic pricing suggests a nightly rate. It is based on demand, occupancy and the competition. The host decides how aggressive the strategy should be. The pricing calendar shows the result day by day, so each suggested price is clear at a glance.', side: 'right' },
       { type: 'image', layout: 'full bleed', settle: true, img: RT('laptop', [[1280, 867], [1920, 1300]]), mob: RT('laptop-m', [[960, 1180]]), alt: 'Laptop showing the Rentimo dynamic pricing calendar for April 2020, with demand high, occupancy 65 percent and suggested nightly prices', caption: 'Dynamic pricing' },
     ],
-    credits: 'Design by upix: brand identity, website design and application design for Rentimo. The office scene, laptop and application layouts are presentation renders; the 3D key visual, photography and illustrations are presentation imagery and are not claimed as upix photography or illustration. The website and application are shown as designed.',
     next: 'caapa',
   },
   caapa: {
@@ -957,7 +941,6 @@ export const caseStudies = {
         { col: 2, h: 1775, x: 1260, y: 250, mx: 40, my: 980, alt: 'CAAPA Contract Logistics page on mobile: introduction, service icons, worldwide coverage and receiving and shipment galleries' },
       ], caption: 'Mobile page designs: Customs, Last Mile Delivery, Contract Logistics' },
     ],
-    credits: 'Design by upix: brand identity and logo, brand applications and website design for CAAPA. The facade, stationery, fleet and laptop scenes are presentation mockups; the photographs inside the website pages are the client’s material and are not claimed as upix photography. The website is shown as designed.',
     next: 'minglo',
   },
 };

@@ -36,7 +36,7 @@ Build only: Vite 6.3.5. No runtime libraries. Font: Inter (SIL OFL), self-hosted
 ## Known gaps
 - Contact form posts to /api/contact.php. It works once the settings file exists on the server (server/README.md); the preview has no endpoint and shows the email fallback.
 - Images are re-captured from upix.rs / minglo.app at max 1600px; replace with originals from Figma.
-- Budget options (USD, confirmed 24 Dec 2026) are listed in index.template.html and in BUDGETS in server/contact.php: change both together. Timeline options are placeholders to confirm.
+- Budget options (EUR, confirmed 24 Dec 2026) are listed in index.template.html and in BUDGETS in server/contact.php: change both together. Timeline options are placeholders to confirm.
 
 ## v0.2 changes
 - Original UPIX logo vector (logo_final.svg) replaces the traced version; favicon rebuilt from it.

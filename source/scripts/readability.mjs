@@ -11,6 +11,7 @@ import { dirname, resolve } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { caseStudies, capabilities } = await import(new URL('../src/data.js', import.meta.url));
+const { credits } = await import(new URL('../src/credits.js', import.meta.url));
 
 const EXC = { the: 1, every: 3, everything: 4, business: 2, businesses: 3, area: 3, idea: 3, ideas: 3, real: 1, create: 2, created: 3,
   creates: 2, people: 2, simple: 2, single: 2, table: 2, little: 2, middle: 2, title: 2, people_s: 2, being: 2, doing: 2, going: 2,
@@ -79,7 +80,7 @@ for (const [id, cs] of Object.entries(caseStudies)) {
     if (b.type === 'text') add(`case:${id}`, `${id}/text-${b.n ?? i} ${b.h ?? ''}`, b.p);
     if (b.type === 'statement') add(`case:${id}`, `${id}/statement`, b.text);
   });
-  if (process.argv.includes('--all')) add(`case:${id}`, `${id}/credits`, cs.credits, 'list');
+  if (process.argv.includes('--all')) add(`case:${id}`, `${id}/credits`, credits[id], 'list');
 }
 
 // ---------- report ----------

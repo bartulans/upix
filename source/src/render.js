@@ -474,7 +474,7 @@ const block = (b) => {
   return '';
 };
 
-// one string per top-level element of the case article: hero, blocks, credits, next project
+// one string per top-level element of the case article: hero, blocks, live link (if any), next project
 export const caseParts = (id) => {
   const cs = caseStudies[id];
   // the hero: one composition per project (heroes.js); copy in HTML inside the art's negative space
@@ -492,11 +492,7 @@ export const caseParts = (id) => {
         </div>
       </header>`,
     ...cs.blocks.map(block),
-    `<section class="cs-credits" data-rv>
-        <h2 class="cs-h">Credits</h2>
-        <p>${esc(cs.credits)}</p>
-        ${cs.live ? `<a class="cs-live" href="${cs.live}" target="_blank" rel="noopener">Live project<span class="sr-only"> (opens ${esc(cs.name)} in a new tab)</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>` : ''}
-      </section>`,
+    ...(cs.live ? [`<p class="cs-visit" data-rv><a class="cs-live" href="${cs.live}" target="_blank" rel="noopener">Live project<span class="sr-only"> (opens ${esc(cs.name)} in a new tab)</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></p>`] : []),
     nextNav(cs),
   ];
 };

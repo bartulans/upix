@@ -16,7 +16,7 @@ const ALL_PER_DAY = 40;          // messages from everyone per day
 const FAILS_PER_HOUR = 10;       // failed deliveries from one visitor per hour
 const TIMEOUT = 10;              // seconds, SMTP
 const TYPES = ['a new website', 'a brand identity', 'UI/UX for a digital product', 'graphic design', 'website maintenance', 'something else'];
-const BUDGETS = ['', 'Up to $3,000', '$3,000 – $5,000', '$5,000 – $10,000', '$10,000 – $25,000', '$25,000 – $50,000', '$50,000+', 'Not sure yet'];
+const BUDGETS = ['', 'Under €10,000', '€10,000 – €25,000', '€25,000 – €50,000', '€50,000+', 'Not sure yet'];
 const TIMELINES = ['', 'as soon as possible', 'in the next 1–3 months', 'later this year', 'whenever suits you'];
 
 // Never show PHP errors or internal detail to the visitor.

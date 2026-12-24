@@ -1,0 +1,35 @@
+# upix.rs (Apache, SiteGround). Copied to the web root by `npm run build:live`.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # One address for the site: https://upix.rs. Certificate checks stay reachable over http.
+  # Behind Cloudflare, CF-Visitor holds the protocol the visitor used; the connection to this server may use another.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.upix\.rs$ [NC]
+  RewriteRule ^ https://upix.rs%{REQUEST_URI} [R=301,L]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^upix\.rs$ [NC]
+  RewriteCond %{HTTP:CF-Visitor} http[^s]
+  RewriteRule ^ https://upix.rs%{REQUEST_URI} [R=301,L]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^upix\.rs$ [NC]
+  RewriteCond %{HTTP:CF-Visitor} ^$
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://upix.rs%{REQUEST_URI} [R=301,L]
+  # Pages end in a slash: /work/minglo -> /work/minglo/
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Pages are checked for a new version on every visit; files in /assets/ keep the host's own cache rules.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

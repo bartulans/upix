@@ -1,0 +1,51 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Upload site
+        env:
+          SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USER }}
+        run: |
+          for v in SSH_KEY SSH_HOST SSH_USER; do
+            [ -n "${!v}" ] || { echo "::error::Missing repository secret for $v"; exit 1; }
+          done
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy)
+          ssh_opts="-i $HOME/.ssh/deploy -p 18765 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+          backup="deploy-backups/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # The server's own .htaccess is never overwritten: ours goes up only if there is none, or if it is an earlier one of ours.
+          state=$(ssh $ssh_opts "$SSH_USER@$SSH_HOST" "cd www/upix.rs/public_html && mkdir -p ../$backup && if [ ! -e .htaccess ]; then echo none; elif head -n 1 .htaccess | grep -q '^# upix.rs (Apache, SiteGround)'; then echo ours; else echo other; fi")
+          echo "Server .htaccess: $state"
+          keep=()
+          case "$state" in
+            none|ours) ;;
+            other) keep=(--exclude /.htaccess); echo "::warning::The server has its own .htaccess. It was kept; merge site/.htaccess into it by hand." ;;
+            *) echo "::error::Could not check the server's .htaccess"; exit 1 ;;
+          esac
+          # Files that are replaced are kept on the server first, outside the web root: www/upix.rs/deploy-backups/<run>/
+          # No --delete: files that exist only on the server are left alone.
+          # --checksum: checkout resets file times, so compare contents instead.
+          rsync -rlz --checksum --itemize-changes --backup --backup-dir="../$backup" "${keep[@]}" \
+            --exclude .DS_Store --exclude /full-site.html \
+            -e "ssh $ssh_opts" \
+            site/ "$SSH_USER@$SSH_HOST:www/upix.rs/public_html/"

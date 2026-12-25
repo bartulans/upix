@@ -25,6 +25,8 @@ jobs:
           SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
           SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
           SSH_USER: ${{ secrets.SITEGROUND_USER }}
+          SMTP_USER: ${{ secrets.CONTACT_SMTP_USER }}
+          SMTP_KEY: ${{ secrets.CONTACT_SMTP_KEY }}
         run: |
           for v in SSH_KEY SSH_HOST SSH_USER; do
             [ -n "${!v}" ] || { echo "::error::Missing repository secret for $v"; exit 1; }
@@ -49,6 +51,11 @@ jobs:
             --exclude .DS_Store --exclude /full-site.html \
             -e "ssh $ssh_opts" \
             site/ "$SSH_USER@$SSH_HOST:www/upix.rs/public_html/"
+          # Contact form settings: private/contact.config.php, outside the web root. PHPMailer sends through the hosting's own mail
+          # server, or through Brevo if the secrets CONTACT_SMTP_USER and CONTACT_SMTP_KEY exist. A settings file made by hand
+          # on the server is never changed.
+          in=$(jq -nc '{username: env.SMTP_USER, password: env.SMTP_KEY}' | base64 -w0)
+          { printf "<?php \$in = '%s'; ?>" "$in"; cat .github/contact-config.php; } | ssh $ssh_opts "$SSH_USER@$SSH_HOST" "cd www/upix.rs && php"
           # SiteGround keeps pages in its dynamic cache for up to 12 hours: clear it for this domain, with the same call as
           # SiteGround's own Speed Optimizer plugin. A failure only warns: the files are already in place.
           ssh $ssh_opts "$SSH_USER@$SSH_HOST" php <<'PHP' || echo "::warning::The SiteGround cache was not cleared: flush it in Site Tools > Speed > Caching."

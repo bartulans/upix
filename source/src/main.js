@@ -1333,8 +1333,8 @@ const drawBitmap = (ph) => {
 /* ---------- Studio hero: pixels at work ----------
    Every pixel has a job. Idle pixels (small grey dots on a grid) flock into the marks of brands upix designed, take
    the brand's own colours once in place, hold, then move on to the next mark. The marks are the original vectors,
-   rasterised onto the grid at run time. Pixels travel in a sweep along the 45-degree diagonal; the pointer pushes
-   them aside and they return to work. Runs only while in view on the Studio route, with Pause; reduced motion shows
+   rasterised onto the grid at run time. Pixels travel in a sweep along the 45-degree diagonal; they do
+   not react to the pointer. Runs only while in view on the Studio route, with Pause; reduced motion shows
    one finished mark. */
 const PX_MARKS = [
   { id: 'evol', vb: [1000, 787], g: EV_BULL.d.map((d) => `<path fill="${EV_BULL.fill}" d="${d}"/>`).join('') },
@@ -1376,7 +1376,6 @@ const pixelsAtWork = (fig) => {
 
   let W = 0, H = 0, dpr = 1, cell = 8, cols = 0, rows = 0, ox = 0, oy = 0;
   let marks = [], N = 0, P = null, cur = -1, next = 0, raf = 0, last = 0, seen = false, active = false, ready = false, gen = 0;
-  const ptr = { x: 0, y: 0, on: false };
   const HOLD = 2600, SWEEP = 700;
 
   const build = async () => {
@@ -1442,17 +1441,13 @@ const pixelsAtWork = (fig) => {
     if (!running()) return;
     const f = Math.min(3, (t - (last || t)) / 16.67 || 1); last = t;
     if (t >= next) assign((cur + 1) % marks.length);
-    const K = 0.05 * f, D = 0.8 ** f, R = cell * 9, R2 = R * R;
+    const K = 0.05 * f, D = 0.8 ** f;
     for (let i = 0; i < N; i++) {
       if (P.at[i] && t >= P.at[i]) {
         P.at[i] = 0; P.fl[i] = t; P.tx[i] = P.nx[i]; P.ty[i] = P.ny[i]; P.c[i] = P.nc[i];
         P.vx[i] += (Math.random() - 0.5) * cell * 0.6; P.vy[i] -= Math.random() * cell * 0.5;
       }
-      let vx = (P.vx[i] + (P.tx[i] - P.x[i]) * K) * D, vy = (P.vy[i] + (P.ty[i] - P.y[i]) * K) * D;
-      if (ptr.on) {
-        const dx = P.x[i] - ptr.x, dy = P.y[i] - ptr.y, d2 = dx * dx + dy * dy;
-        if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), s = (1 - d / R) * 2.2 * f; vx += (dx / d) * s; vy += (dy / d) * s; }
-      }
+      const vx = (P.vx[i] + (P.tx[i] - P.x[i]) * K) * D, vy = (P.vy[i] + (P.ty[i] - P.y[i]) * K) * D;
       P.vx[i] = vx; P.vy[i] = vy; P.x[i] += vx * f; P.y[i] += vy * f;
     }
     draw();
@@ -1461,7 +1456,7 @@ const pixelsAtWork = (fig) => {
   const draw = () => {
     if (!ready) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    // in place: snapped, in the brand colour; on the way to a new mark: ink; pushed aside by the pointer: brand colour
+    // in place: snapped, in the brand colour; on the way to a new mark: ink
     const s1 = Math.max(2, Math.round(cell * 0.3)), s2 = cell - 1, o1 = (cell - s1) / 2, buckets = new Map(), now = performance.now();
     ctx.fillStyle = '#d6d6d6';
     for (let i = 0; i < N; i++) {
@@ -1486,9 +1481,6 @@ const pixelsAtWork = (fig) => {
     if (cur < 0) { assign(0); next = performance.now() + SWEEP + 1500 + HOLD; }
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
   };
-  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; });
-  cv.addEventListener('pointerleave', () => { ptr.on = false; });
-  cv.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') ptr.on = false; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(fig);
   let rt = 0;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 120); }).observe(fig);
@@ -1711,4 +1703,4 @@ addEventListener('resize', () => { if (document.body.dataset.route === 'studio')
 }
 
 /* ---------- showreel "Six Sides" in the hero (needs CX, defined above) ---------- */
-initReel({ CX, IMG, reduce, root: document.querySelector('.hero'), video: alphaVideo });
+initReel({ CX, IMG, reduce, root: document.querySelector('.hero') });

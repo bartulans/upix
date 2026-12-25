@@ -1,16 +1,17 @@
-// upix Showreel "Six Sides": one continuous 32 s take at 120 BPM that loops without a seam, played full screen in the
-// homepage hero. The thread is the hexagon shared by upix logistics identities (NAP rings, CAAPA package, AERO lattice,
-// Evol. cube); it opens into diagonals (NLINE, Priority) and circles (ACS), then into interfaces (websites, Minglo)
-// and closes back into the upix dot.
+// upix Showreel "Six Sides": one continuous 48.9 s take at 120 BPM that loops without a seam, played full screen in the
+// homepage hero. It opens with reChocolize (word, film, bar range);
+// then the thread is the hexagon shared by upix logistics identities (CAAPA package, AERO lattice,
+// Evol. cube); it opens into diagonals (NLINE and its posts) and circles (ACS), then into interfaces (websites, product screens)
+// and closes back into the upix dot, while the letters of UI/UX turn into the upix logo.
 // Every scene is drawn in a design space that is always 1080 units high and as wide as the screen's aspect ratio
 // (1920 at 16:9, about 500 on a phone held upright). Landscape scenes keep the approved 16:9 choreography, centred;
 // portrait screens get their own compositions (stacked cards, sequential windows, scaled marks) so no brand element is
 // cropped. One clock (time -> state) drives everything, so pausing, stills and reduced motion read the same function.
 import { AE_PAT } from './ae-brand.js';
-import { PW_BRAND } from './pw-brand.js';
 import { EV_BULL, EV_CUBE } from './ev-brand.js';
+import { UX, UX_W, UX_CAP } from './reel-morph.js';
 
-const T = 32, H = 1080;
+const T = 48.9, H = 1080;
 const cl = (v) => Math.max(0, Math.min(1, v));
 const sg = (t, a, b) => cl((t - a) / (b - a));
 const e3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
@@ -19,45 +20,47 @@ const eb = (x) => { const c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 
 const lerp = (a, b, k) => a + (b - a) * k;
 const f1 = (v) => v.toFixed(1);
 
-// upix logo without its dot (the dot travels on its own); viewBox 29.38 18.68 373.46 170.86
-const LOGO = ['M206.26,159.73c-9.4,0-16.85-2.66-22.7-8.16v37.97h-30.52v-120.65h27.85v9.23c5.5-7.63,14.02-11.35,25.37-11.35,24.84,0,42.58,19.33,42.58,46.3S230.75,159.73,206.26,159.73ZM200.23,94.44c-9.4,0-17.21,6.57-17.21,18.63s7.81,18.98,17.21,18.98,17.39-6.92,17.39-18.8S209.99,94.44,200.23,94.44Z',
-  'M29.38,68.89h30.52v41.34c0,13.31,8.69,21.47,21.29,21.47s21.29-8.16,21.29-21.47v-41.34h30.51v39.04c0,30.87-22.17,51.8-51.8,51.8s-51.81-20.58-51.81-51.8V68.89Z',
-  'M264.28 68.89h30.51v88.71h-30.51z',
-  'M368.95,157.6l-15.25-23.24-15.08,23.24h-33.89l32.11-45.59-30.34-43.12h33.89l13.31,20.94,13.48-20.94h33.89l-30.34,43.12,32.11,45.59H368.95Z'];
+// the black line of reChocolize's Dark Orange swirl as one stroke, 20 units wide, over swirl-darkorange-394.webp (394 x 233).
+// That image is cut at y 0: the two turns above it are completed here. On the orange of the flavour it stays sharp at any size
+const RC_LINE = 'M165 38C176 62 198 86 232 86C262 86 273 72 269 48C263 14 232-40 172-44C104-48 50-14 55 54C60 128 118 206 218 213.5C300 217 350 160 346 92C343 40 318-8 284-44';
 
 // caption: project on screen
-const CAP = [[0, 'upix'], [1, 'Neutral Air Partner'], [4.6, 'CAAPA'], [7.4, 'AERO'], [11, 'Evol.'], [14, 'NLINE'], [15.6, 'Priority Worldwide'], [19.2, 'ACS'], [22.6, 'Websites'], [25.6, 'Minglo'], [29.6, 'upix']];
+const CAP = [[0, 'upix'], [1, 'reChocolize'], [10.5, 'CAAPA'], [13.2, 'AERO'], [16.8, 'Evol.'], [19.8, 'NLINE'], [24, 'ACS'], [27.4, 'Websites'], [30.6, 'Minglo'], [36.8, 'TIACA'], [38.6, 'KEBA'], [40, 'Jugoplastika'], [41.4, 'mySendle'], [46.5, 'upix']];
 // text tone behind the hero copy at the bottom of the frame: d = dark scene (white copy), l = light scene (ink copy),
 // ld = split scene: light behind the copy, dark behind the controls (AERO, whose cut runs between them);
-// x = the Priority ring crosses the copy, so the copy inverts against it (black and white only, the same rule as the header).
-// Most changes fall on a cut, so the copy changes colour in .15 s (styles.css) and never lags behind the picture;
-// 4.53: halfway through the NAP fade, where the ground has turned light
-const TONE = [[0, 'l'], [2.25, 'd'], [4.53, 'l'], [8.45, 'ld'], [11, 'd'], [15.8, 'x'], [17.2, 'd'], [21, 'l'], [22.6, 'd'], [27.85, 'l']];
+// x = an edge crosses the copy (AERO's dark plane), so the copy inverts against it (black and white only, as in the header).
+// Most changes fall on a cut, so the copy changes colour in .15 s (styles.css) and never lags behind the picture
+const TONE = [[0, 'l'], [14.25, 'ld'], [16.8, 'd'], [25.8, 'l'], [27.4, 'd'], [44.75, 'l']];
 // the still shown with reduced motion: the Evol. bull on its cube field
-const STILL = 13.7;
-// scene ranges [start, end) in seconds; overlaps let the next scene sit on top of the last (the Priority cards stay
-// until the ACS circle covers the frame: without them the white copy sat on the pale stage)
-// Minglo capture size and its hand video
-// portrait: the capture is recomposed as a tall screen, its logo and headline over the site's own gradient with the
-// hand and phone below. The hand still is 960 × 1280 with the phone from y 128 to 1068, centred on x 408
-const MG_H1 = 774 / 236, MG_LG = 260 / 88, HD_W = 960, HD_H = 1280, PH = { top: 128, h: 940, x: 408 };
-const MG_W = 1920, MG_H = 1078, MG_VID = 'minglo/qLTIXWB0_bOz1O5Umm8lgg.webm';
-const R = { dot: [0, 1], iris: [1, 2.6], nap: [2.6, 4.6], cx: [4.6, 7.4], lat: [7.4, 11], evol: [11, 15], nline: [14, 15.6], pw: [15.6, 17.2], flap: [17.2, 19.65], acs: [19.2, 21], sys: [21, 22.6], win: [22.6, 26.2], mg: [25.6, 27.6], if: [27.6, 29.6], upix: [29.6, 32] };
+const STILL = 19.5;
+// scene ranges [start, end) in seconds; overlaps let the next scene sit on top of the last (R, below)
+// reChocolize: the six flavours of the bar range; client films (muted MP4, a still of the first frame below each).
+// VID_END: where a film holds its last frame. The Minglo film ends on its logo, 627 units wide, centred at (961, 537)
+const BARS = ['stevia', 'dark', 'darkorange', 'wildcherry', 'hazelnut', 'whitevanilla'];
+const FILM = { film: 'rechocolize/reel-film', event: 'minglo/reel-event' }, VID_END = 4.48, EVT_LOGO = 627;
+// the bars lean like the slanted sides of the CAAPA hexagon that follows (32 degrees from vertical)
+const TILT = -32;
+// interface screens: [seconds into the scene, main window, side window, side window]; each wipes over the one before it.
+// The last one grows to the full frame, whose shipping box (UI_BOX, in its 1539 x 784 pixels) then fills the closing circle
+const UI = [[0, 'minglo-calendar', 'minglo-checkin', 'minglo-attendees'], [1.9, 'tiaca-dashboard', 'tiaca-login', 'tiaca-geomeet'], [2.8, 'tiaca-network'],
+  [3.7, 'keba-wheels', 'keba-jobs', 'keba-drive'], [5.1, 'jugoplastika-floor', 'jugoplastika-status', 'jugoplastika-teams'],
+  [6.5, 'mysendle-shipments', 'mysendle-dashboard', 'mysendle-info'], [7.4, '', '', 'mysendle-dropoff'], [8.45, 'mysendle-send']];
+const UI_GROW = [8.8, 9.35], UI_W = 1539, UI_H = 784, UI_BOX = [712, 335];
+const R = { dot: [0, 1], iris: [1, 2.65], film: [2.15, 6.6], bars: [6.6, 10.7], cx: [10.2, 13.2], lat: [13.2, 16.8], evol: [16.8, 20.8], nline: [19.8, 24.45], posts: [21, 24.45], acs: [24, 25.8], sys: [25.8, 27.4], win: [27.4, 31], event: [30.4, 35.45], ui: [34.9, 44.5], if: [44.5, 46.5], upix: [46.5, 48.9] };
 // media by scene group, in scene order. A group loads and decodes LEAD seconds before its first scene, one group at a
-// time (the Minglo video follows the last one); if it is still not ready the reel holds the complete frame before it,
-// HOLD_MAX ms at most
-const GROUPS = [['nap', ['iris', 'nap']], ['nline', ['nline']], ['flap', ['flap']], ['acs', ['acs', 'sys']], ['win', ['win']], ['mg', ['mg', 'if']]]
+// time; if it is still not ready the reel holds the complete frame before it, HOLD_MAX ms at most
+const GROUPS = [['film', ['film']], ['bars', ['bars']], ['nline', ['nline']], ['posts', ['posts']], ['acs', ['acs', 'sys']], ['win', ['win']], ['event', ['event']], ['ui', ['ui', 'if']]]
   .map(([name, scenes]) => ({ name, scenes, at: R[scenes[0]][0] }));
 const GROUP_OF = Object.fromEntries(GROUPS.flatMap((g) => g.scenes.map((s) => [s, g.name])));
-const LEAD = 14, VIDEO_AT = 12, HOLD_MAX = 4000;
+const LEAD = 14, HOLD_MAX = 4000;
 // warm-up: each scene is drawn once, invisibly, before its turn, so its first real frame does not pay for shader
 // compilation and image upload. Only in the QUIET windows, where the picture is still (a long frame is not seen);
 // a scene still cold WARM_AT seconds before its start is drawn then
-const QUIET = [[0.76, 1], [3.7, 4.1], [7.2, 7.4], [10.8, 11], [13.25, 14], [16.85, 17.2], [18.9, 19.2]];
+const QUIET = [[0.76, 1], [13, 13.2], [16.6, 16.8], [19.05, 19.8], [34.1, 34.8]];
 const WARM_AT = 0.3, WARM = [0.04, 0.15, 0.3, 0.5, 0.7, 0.9]; // scene progress of each warm-up frame
 const nextAt = (a, t) => a + T * (Math.floor((t - a) / T) + 1); // the next time the clock reaches scene time a
 
-export function initReel({ CX, IMG, reduce, root, video = false }) {
+export function initReel({ CX, IMG, reduce, root }) {
   const media = root.querySelector('.reel-media');
   const nameEl = root.querySelector('.reel-name');
   const btn = root.querySelector('.reel-toggle');
@@ -78,9 +81,8 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     const textTop = Math.min(H - 160, bar.offsetTop * k), ctrlTop = (bar.offsetTop + ctrl.offsetTop) * k;
     const l = { dot0: { x: W / 2, y: YC, r: 36 }, textTop, ctrlTop, top: P ? Math.max(100, 78 * k) : 110 }; // portrait: never less than 78 css px, clear of the header on short phones
     const band = textTop - 40 - l.top; // free height between the header and the copy
-    // iris: NAP opens inside a circle beside (landscape) or below (portrait) the word "Brands"
+    // iris: a circle beside (landscape) or below (portrait) the word "Branding": the reChocolize swirl, from whose middle the film opens
     l.ir = P ? { x: W / 2, y: Math.min(YC + 200, textTop - 50 - Math.min(360, W * 0.36)), r: Math.min(360, W * 0.36) } : { x: W - 160 - 360, y: 540, r: 360 };
-    l.turb = P ? Math.round(W * 1.15) : 1180;
     // Evol.: the bull on its two-row cube floor, as one group, lifted so the floor ends just above the copy; the copy
     // then sits on the flat brand magenta, never on the yellow bull or the busy cube tops
     const floorH = 990.97 + EV_CUBE.foot - 190; // from the top of the wings to the bottom of the second cube row
@@ -88,27 +90,25 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     l.ev = { s, tx: W / 2 - 960 * s, ty: textTop - 24 - (990.97 + EV_CUBE.foot) * s };
     // AERO: measured from the copy itself when the scene starts (latFit), see set.lat
     l.latD = P ? -230 : 150; l.latT = null;
-    // Priority: the wordmark sits in the bottom right corner of the artwork; lift the artwork clear of the controls
-    // (portrait artwork 960 × 1400, wordmark bottom at y 1336: scaled so the wordmark ends above the copy)
-    l.pwK = Math.min(W / 960, (textTop - 30) / 1336);
-    l.pwLift = P ? 0 : Math.max(0, 1010 - (ctrlTop - 110));
-    // Priority flap cards: a row of three (landscape) or an overlapping stack (portrait), between header and copy
-    if (!P) { const ch = Math.min(525, band), cw = Math.min(ch * 480 / 525, (W - 300) / 3), h2 = cw * 525 / 480, gap = cw / 8, x0 = (W - 3 * cw - 2 * gap) / 2; l.cards = [0, 1, 2].map((k) => ({ x: x0 + k * (cw + gap), y: l.top + (band - h2) / 2, w: cw, h: h2 })); }
-    else { const cw = Math.min(W * 0.62, 340, (band + l.top - 100) * 0.62 * 480 / 525), ch = cw * 525 / 480, step = (band - ch) / 2; l.cards = [0, 1, 2].map((k) => ({ x: (W - cw) / 2 + (k - 1) * W * 0.07, y: l.top + k * step, w: cw, h: ch })); }
     // websites: three windows side by side (landscape) or one after another, full width (portrait), above the copy
     if (!P) { const ww = Math.min(580, (W - 180) / 3), x0 = (W - 3 * ww - 60) / 2; l.wins = [0, 1, 2].map((k) => ({ x: x0 + k * (ww + 30), y: l.top, w: ww, h: band })); }
     else l.wins = [0, 1, 2].map(() => ({ x: 40, y: l.top, w: W - 80, h: band }));
-    // Minglo: the website opens from the middle window into one large frame above the copy (portrait: grows out of
-    // the last window), on the dark ground of the website scene
+    // reChocolize film: lifted so the bar in it ends above the copy; portrait screens show the bar's side of the picture
+    l.filmUp = Math.max(0, 985 - textTop);
+    // the bar range: columns that scroll up and down in turn on a tilted sheet large enough to cover the frame
+    { const w = P ? 165 : 210, h = w * 549 / 206, gap = w * 0.36, p = h + gap * 0.6, a = Math.abs(TILT) * Math.PI / 180, sw = W * Math.cos(a) + H * Math.sin(a), sh = H * Math.cos(a) + W * Math.sin(a);
+      const n = Math.ceil(sw / (w + gap)) + 1; l.bars = { n, w, h, gap, p, sh, rows: Math.ceil((sh + p) / p), cw: n * (w + gap) - gap }; }
+    // NLINE: three rows of posts between the header and the copy
+    { const gap = P ? 16 : 20, h = (textTop - 36 - l.top - 2 * gap) / 3; l.posts = { h, gap }; }
+    // Minglo film: fills the frame; portrait screens show it smaller, so the logo at its end is not cut
+    { const s = P ? Math.min(1, 0.84 * W / EVT_LOGO) : Math.max(1, W / 1920); l.evt = { w: 1920 * s, h: 1080 * s, x: W / 2 - 961 * s, y: P ? YC - 537 * s : (H - 1080 * s) / 2 }; l.evtC = l.evt.y + 537 * s; }
+    // Minglo: the film opens from the middle window (portrait: the last one) to the full frame and ends on the Minglo
+    // logo; the interface screens then open from that logo
     l.mgTo = P ? { x: 24, y: l.top, w: W - 48, h: band } : { x: 60, y: l.top, w: W - 120, h: band };
-    if (P) {
-      const { w, h } = l.mgTo, pad = w * 0.065, lw = Math.min(w * 0.36, h * 0.28), hw = Math.min(w - 2 * pad, h * 0.78);
-      const hy = pad * 0.9 + lw / MG_LG + h * 0.04, py = hy + hw / MG_H1 + h * 0.04; // headline top, phone top
-      const s = Math.max(Math.min(w / HD_W, (h * 0.955 - py) / PH.h), 0.62 * w / HD_W); // short frames: the phone runs off the bottom edge
-      l.mgp = { pad, lw, hw, hy, s, x: w - HD_W * s, y: py - PH.top * s };
-    }
+    { const f = l.mgTo, g = P ? 14 : 16, mw = P ? f.w : (f.w - g) * 0.635, hh = (f.h - g) / 2;
+      l.ui = P ? [{ ...f, h: hh }, { ...f, y: f.y + hh + g, h: hh }] : [{ ...f, w: mw }, { x: f.x + mw + g, y: f.y, w: f.w - mw - g, h: hh }, { x: f.x + mw + g, y: f.y + hh + g, w: f.w - mw - g, h: hh }]; }
     l.mgFrom = P ? { x: 64, y: l.mgTo.y + 50, w: W - 128, h: l.mgTo.h - 100 } : l.wins[1];
-    // Interfaces: the Minglo frame rounds into a circle that becomes the upix dot
+    // UI/UX: the last interface screen rounds into a circle that becomes the upix dot
     l.ifc = P ? { x: W / 2, y: Math.min(YC + 200, textTop - 60 - Math.min(190, W * 0.3)), r: Math.min(190, W * 0.3) } : { x: W - 250, y: 540, r: 190 };
     // upix logo at the end
     const lw = P ? W * 0.8 : Math.min(1200, W * 0.625), lk = lw / 373.46, lh = 170.86 * lk;
@@ -153,22 +153,22 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
       <path fill="${C.left}" d="M${f1(cx - C.hw)} ${f1(cy)}V${f1(cy + C.side)}L${f1(cx)} ${f1(cy + C.foot)}V${f1(cy + C.dn)}Z"/>
       <path fill="${C.right}" d="M${f1(cx)} ${f1(cy + C.dn)}L${f1(cx + C.hw)} ${f1(cy)}V${f1(cy + C.side)}L${f1(cx)} ${f1(cy + C.foot)}Z"/>
       <path fill="${C.top}" d="M${f1(cx - C.hw)} ${f1(cy)}L${f1(cx)} ${f1(cy + C.dn)}L${f1(cx + C.hw)} ${f1(cy)}L${f1(cx)} ${f1(cy - C.up)}Z"/></g>`).join('');
-    // portrait shows the whole mobile artwork (ring, chevron and wordmark, nothing cut) above the copy, on its own ground
-    const pk = L.pwK, pwBox = P ? ` style="left:${f1((W - 960 * pk) / 2)}px;top:0;width:${f1(960 * pk)}px;height:${f1(1400 * pk)}px"` : '';
-    const pw = (P ? PW_BRAND.m : PW_BRAND.d).replace('<svg ', `<svg preserveAspectRatio="${P ? 'xMidYMid meet' : 'xMaxYMid slice'}" class="rl-full"${pwBox} `); // landscape: narrow screens keep the wordmark edge
     const nlW = Math.max(2040, W + 120), nlH = nlW * 1360 / 2040, nlX = Math.min(-60, (1920 - W) / 2 - 60);
-    const fr = `left:${f1(L.mgTo.x)}px;top:${f1(L.mgTo.y)}px;width:${f1(L.mgTo.w)}px;height:${f1(L.mgTo.h)}px`;
-    // Minglo: the minglo.app capture with the site's own transparent hand video laid over its phone (matched to the
-    // capture: x 950, y 42, 1262 wide on 1920 × 1078), so the app screens change as on the live site; WebKit keeps the still
-    const m = L.mgp, vid = video ? `<video class="rl-mgv" data-src="${IMG}${MG_VID}" muted playsinline preload="auto"></video>` : '';
-    const mgf = P ? `<div class="rl-frame rl-mgf rl-mgp" style="${fr}"><div class="rl-mgt">${im('minglo/reel-m-logo.webp', '', `left:${f1(m.pad)}px;top:${f1(m.pad * 0.9)}px;width:${f1(m.lw)}px`)}${im('minglo/reel-m-head.webp', '', `left:${f1(m.pad)}px;top:${f1(m.hy)}px;width:${f1(m.hw)}px`)}</div>
-      <div class="rl-mgh" style="left:${f1(m.x)}px;top:${f1(m.y)}px;width:${f1(HD_W * m.s)}px;height:${f1(HD_H * m.s)}px">${im('minglo/cv-port-960.webp')}${vid}</div></div>`
-      : `<div class="rl-frame rl-mgf" style="${fr}"><div class="rl-mgi">${im('minglo/website-1920.webp')}${video ? `${vid}<i class="rl-mgb" data-bg="${IMG}minglo/website-1920.webp"></i>` : ''}</div></div>`; // rl-mgb: the site's header button, which sits above the phone
+    const big = media.clientWidth * Math.min(2, devicePixelRatio || 1) > 1400;
+    const film = (s, img, box) => `${im(`${FILM[s]}-still.webp`, img, box)}<video class="${img}" style="${box}" data-src="${IMG}${FILM[s]}-${big ? 1600 : 1280}.mp4" muted playsinline preload="auto"></video>`;
+    // a: full picture down to here, b: gone (or down to `low`) by here; top: also clear of the header
+    const fade = (a, b, low = 0, top = 0) => { const m = `linear-gradient(${top ? `transparent ${f1(top * 0.8)}px,#000 ${f1(top * 1.35)}px,` : ''}#000 ${f1(a)}px,rgba(0,0,0,${low}) ${f1(b)}px)`; return `-webkit-mask-image:${m};mask-image:${m}`; };
+    const b = L.bars, e = L.evt, evtBox = `left:${f1(e.x)}px;top:${f1(e.y)}px;width:${f1(e.w)}px;height:${f1(e.h)}px`;
+    // interface screens per window; portrait has two windows, the lower one takes both side screens in turn
+    const col = (n) => UI.filter((u) => u[n]).map((u) => [u[0] + (n === 1 ? 0 : (n - 1) * 0.1), u[n]]);
+    L.uiSeq = P ? [col(1), [...col(2), ...col(3).map(([a, f]) => [a + (f.startsWith('minglo') ? 0.95 : 0.7), f])].filter(([a]) => a < 8.4).sort((a, b) => a[0] - b[0])] : [col(1), col(2), col(3)];
+    const screens = L.uiSeq.map((q, k) => `<div class="rl-u">${q.map(([, f]) => im(`ui/${f}-${k === 0 && big ? 'l' : 's'}.webp`)).join('')}</div>`).join('');
     const { logo } = L, box = (r, k) => `left:${f1(r.x)}px;top:${f1(r.y)}px;width:${f1(r.w)}px;height:${f1(r.h)}px;z-index:${k + 1}`;
     media.innerHTML = `<div class="rl" aria-hidden="true" style="width:${W}px;height:${H}px">
     <div class="rl-s" data-s="dot"><i class="rl-dot"></i></div>
-    <div class="rl-s rl-nap" data-s="nap"><div class="rl-nap-in">${im(`nap/card-home-${P ? 800 : 1280}.webp`, 'rl-turb', `width:${L.turb}px;height:${L.turb}px`)}</div></div>
-    <div class="rl-s rl-iris" data-s="iris"><b class="rl-word rl-brands">Brands</b><div class="rl-iris-c"><div class="rl-nap-in">${im(`nap/card-home-${P ? 800 : 1280}.webp`, 'rl-turb', `width:${L.turb}px;height:${L.turb}px`)}</div></div></div>
+    <div class="rl-s rl-iris" data-s="iris"><b class="rl-word rl-brands">Branding</b><div class="rl-iris-rc" style="left:${f1(L.ir.x - L.ir.r)}px;top:${f1(L.ir.y - L.ir.r)}px;width:${f1(2 * L.ir.r)}px;height:${f1(2 * L.ir.r)}px"><svg viewBox="46 -72 310 310"><path d="${RC_LINE}"/></svg></div></div>
+    <div class="rl-s rl-film" data-s="film"><div class="rl-full" style="${fade(L.textTop - 70, L.textTop + 30)}">${film('film', 'rl-cover', `top:${f1(-L.filmUp)}px${P ? ';object-position:16% 50%' : ''}`)}</div></div>
+    <div class="rl-s rl-bars" data-s="bars"><div class="rl-full" style="${fade(L.textTop - 110, L.textTop - 10, 0, L.top)}"><div class="rl-tilt" style="left:${f1((W - b.cw) / 2)}px;top:${f1((H - b.sh) / 2)}px;width:${f1(b.cw)}px;height:${f1(b.sh)}px;transform:rotate(${TILT}deg)">${Array.from({ length: b.n }, (_, k) => `<div class="rl-col" style="left:${f1(k * (b.w + b.gap))}px;width:${f1(b.w)}px">${Array.from({ length: b.rows }, (_, j) => im(`rechocolize/bar-${BARS[(k + j * 2) % 6]}-206.webp`, '', `top:${f1(j * b.p)}px;height:${f1(b.h)}px`)).join('')}</div>`).join('')}</div></div></div>
     <div class="rl-s rl-cx" data-s="cx">${CX.svg(P ? 't' : 'w')}</div>
     <div class="rl-s rl-lat" data-s="lat">${AE_PAT('rl-lat-')}</div>
     <div class="rl-s" data-s="evol"><svg class="rl-full" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${C.bg}"/>
@@ -176,14 +176,14 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
       <g class="rl-bull"><svg x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" viewBox="0 0 ${B.w} ${B.h}" overflow="visible">${B.d.map((d, i) => `<path${i === 1 ? ' class="rl-wing"' : ''} fill="${B.fill}" d="${d}"/>`).join('')}</svg></g></g></svg></div>
     <div class="rl-s" data-s="nline"><svg class="rl-full" viewBox="${f1((1920 - W) / 2)} 0 ${W} ${H}"><defs><clipPath id="rl-pills">${[0, 1, 2].map(() => '<rect class="rl-pill" rx="0" width="2800" height="10"/>').join('')}</clipPath></defs>
       <image class="rl-nl" href="" data-href="${IMG}nline/card-home-1440.webp" x="${f1(nlX)}" y="${f1(-80 - (nlH - 1360) / 2)}" width="${f1(nlW)}" height="${f1(nlH)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rl-pills)"/></svg></div>
-    <div class="rl-s rl-pw" data-s="pw">${pw}</div>
-    <div class="rl-s rl-fl" data-s="flap">${['dxb', 'yul', 'syd'].map((c, k) => `<div class="rl-card" style="${box(L.cards[k], k)}">${[1, 2, 3].map((n) => im(`priority/${c}-${n}-720.webp`)).join('')}</div>`).join('')}</div>
+    <div class="rl-s rl-posts" data-s="posts">${[1, 2, 3].map((n, k) => im(`nline/reel-row${n}.webp`, 'rl-row', `top:${f1(L.top + k * (L.posts.h + L.posts.gap))}px;height:${f1(L.posts.h)}px`)).join('')}</div>
     <div class="rl-s rl-acs" data-s="acs">${im('acs/objects-1920.webp', 'rl-cover')}</div>
-    <div class="rl-s rl-sys" data-s="sys"><b class="rl-word rl-mask" data-bg="${IMG}acs/objects-1920.webp">Systems</b></div>
+    <div class="rl-s rl-sys" data-s="sys"><b class="rl-word rl-mask"${P ? ' style="margin-top:-1.04em"' : ''} data-bg="${IMG}acs/objects-1920.webp">Design${P ? '<br>' : ' '}systems</b></div>
     <div class="rl-s rl-win" data-s="win">${['aero/web-home-845.webp', 'caapa/web-home-1440.webp', 'aero/web-member-1260.webp'].map((src, k) => `<div class="rl-w" style="${box(L.wins[k], k)}">${im(src)}</div>`).join('')}</div>
-    <div class="rl-s rl-mg" data-s="mg"><div class="rl-mg-c">${mgf}</div></div>
-    <div class="rl-s rl-if" data-s="if"><b class="rl-word rl-ifw">Interfaces</b><div class="rl-if-c">${mgf}</div></div>
-    <div class="rl-s" data-s="upix"><svg class="rl-full" viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(logo.x)} ${f1(logo.y)}) scale(${logo.k.toFixed(5)}) translate(-29.38 -18.68)">${LOGO.map((d) => `<path class="rl-lg" d="${d}"/>`).join('')}</g></svg><i class="rl-dot rl-dot2"></i></div>
+    <div class="rl-s rl-event" data-s="event"><div class="rl-ev-c"><div class="rl-full" style="${P ? fade(L.textTop - 130, L.textTop + 20) : fade(L.textTop - 190, L.textTop + 20, 0.3)}">${film('event', 'rl-evv', evtBox)}</div></div></div>
+    <div class="rl-s rl-ui" data-s="ui"><div class="rl-full">${screens}</div></div>
+    <div class="rl-s rl-if" data-s="if"><svg class="rl-full rl-ifw" viewBox="0 0 ${W} ${H}"><path/></svg><div class="rl-if-c"><div class="rl-u" style="${box(L.mgTo, 0)}">${im(`ui/mysendle-send-${big ? 'l' : 's'}.webp`)}</div></div></div>
+    <div class="rl-s" data-s="upix"><svg class="rl-full" viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(logo.x)} ${f1(logo.y)}) scale(${logo.k.toFixed(5)}) translate(-29.38 -18.68)">${UX.map(() => '<path class="rl-lg"/>').join('')}</g></svg><i class="rl-dot rl-dot2"></i></div>
   </div>`;
     stage = media.querySelector('.rl');
     S = Object.fromEntries([...stage.children].map((el) => [el.dataset.s, el]));
@@ -191,10 +191,10 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     fitWords();
     wire(cubes);
     fit();
-    started.forEach((n) => (n === 'video' ? loadVideo() : loadGroup(n)));
+    started.forEach(loadGroup);
   };
 
-  // the three display words are sized to the free width beside their circle (landscape) or to the screen (portrait)
+  // the display words are sized to the free width beside their circle (landscape) or to the screen (portrait)
   const fitWords = () => {
     const word = (sel, base, avail, x, y) => {
       const el = stage.querySelector(sel), sc = el.closest('.rl-s'), hid = sc.hidden;
@@ -206,23 +206,29 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     const ir = L.ir, ic = L.ifc;
     L.wB = P ? word('.rl-brands', 300, W - 64, null, YC - 250) : word('.rl-brands', 300, ir.x - ir.r - 60 - 80, 80, 540);
     L.wS = word('.rl-mask', 440, W - 80, P ? null : 40, YC);
-    L.wI = P ? word('.rl-ifw', 250, W - 64, null, YC - 230) : word('.rl-ifw', 250, ic.x - ic.r - 60 - 80, 80, 540);
+    // UI/UX is drawn as shapes, not set as text: its letters turn into the logo at the end. b: baseline
+    { const s = Math.min(P ? 1 : 0.215, (P ? W - 96 : ic.x - ic.r - 140) / UX_W), w = UX_W * s; L.wI = { s, w, x: P ? (W - w) / 2 : 80, b: (P ? YC - 230 : 540) + UX_CAP * s / 2 }; }
     // portrait: the circle fits between the bottom of the word above it and the copy below (short phones shrink it)
-    if (P) [['.rl-brands', ir], ['.rl-ifw', ic]].forEach(([sel, c]) => {
-      const el = stage.querySelector(sel), wb = parseFloat(el.style.top) + parseFloat(el.style.fontSize) * 0.86;
+    const el = stage.querySelector('.rl-brands');
+    if (P) [[parseFloat(el.style.top) + parseFloat(el.style.fontSize) * 0.86, ir], [L.wI.b + 224 * L.wI.s, ic]].forEach(([wb, c]) => {
       c.r = Math.max(90, Math.min(c.r, (L.textTop - 50 - wb - 36) / 2)); c.y = Math.min(c.y, L.textTop - 50 - c.r);
     });
+    // the circle can have shrunk: its box follows
+    Object.assign(stage.querySelector('.rl-iris-rc').style, { left: `${f1(ir.x - ir.r)}px`, top: `${f1(ir.y - ir.r)}px`, width: `${f1(2 * ir.r)}px`, height: `${f1(2 * ir.r)}px` });
     const m = stage.querySelector('.rl-mask'); m.style.left = `${f1(L.wS.x)}px`; m.style.backgroundSize = `${W + 240}px auto`; // wider than the stage: the scene pans it 200px
   };
 
-  const mgAt = (el, px) => {
-    const { w, h } = L.mgTo, k = Math.max(w / MG_W, h / MG_H), iw = MG_W * k, ih = MG_H * k;
-    el.style.cssText = `left:${f1((w - iw) * px)}px;top:0;width:${f1(iw)}px;height:${f1(ih)}px`;
+  // the last screen covers a w x h window from its top left corner (portrait: with the shipping box in the middle);
+  // k 1 moves the box to the point (x, y) of that window
+  const lastAt = (el, w, h, k = 0, x = 0, y = 0) => {
+    const s = Math.max(w / UI_W, h / UI_H), bx = UI_BOX[0] * s, ox = P ? -Math.max(0, Math.min(UI_W * s - w, bx - w / 2)) : 0;
+    el.style.cssText = `width:${f1(UI_W * s)}px;height:${f1(UI_H * s)}px;transform:translate(${f1(lerp(ox, x - bx, k))}px,${f1(lerp(0, y - UI_BOX[1] * s, k))}px)`;
   };
-  // the hand video follows the timeline: plays while the reel plays, holds the exact frame when paused or seeked
-  const mgVid = (s, want) => {
+  // a film follows the timeline: plays while the reel plays, holds the exact frame when paused or seeked
+  const filmAt = (s, want) => {
+    want = Math.min(want, VID_END);
     const v = S[s].querySelector('video'); if (!v || !v.src || warm?.s === s) return;
-    if (live()) { if (v.paused) v.play().catch(() => {}); if (Math.abs(v.currentTime - want) > 0.35) v.currentTime = want; }
+    if (live() && want !== VID_END) { if (v.paused) v.play().catch(() => {}); if (Math.abs(v.currentTime - want) > 0.35) v.currentTime = want; }
     else { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - want) > 0.04) v.currentTime = want; }
   };
   const wire = (cubes) => {
@@ -236,30 +242,54 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     const cxSvgEl = q('cx', 'svg');
     const cubeEls = qa('evol', '.rl-cube'), bull = q('evol', '.rl-bull'), wing = q('evol', '.rl-wing');
     const pills = qa('nline', '.rl-pill'), nl = q('nline', '.rl-nl');
-    const arrow = q('pw', '.v-enter'), pwSvg = q('pw', 'svg');
-    const cards = qa('flap', '.rl-card'), wins = qa('win', '.rl-w');
-    const logoParts = qa('upix', '.rl-lg'), dot2 = q('upix', '.rl-dot2'), dot1 = q('dot', '.rl-dot');
+    const rows = qa('posts', '.rl-row'), uiWin = qa('ui', '.rl-u'), uiLast = uiWin[0].lastElementChild;
+    const cols = qa('bars', '.rl-col'), wins = qa('win', '.rl-w');
+    // UI/UX -> upix, in logo coordinates (the group in the upix scene); k 0 = the word where the UI/UX scene left it
+    const { wI, logo } = L, toLogo = (x, y) => [(wI.x + x * wI.s - logo.x) / logo.k + 29.38, (wI.b + y * wI.s - logo.y) / logo.k + 18.68];
+    const from = UX.map((s) => s.map(([x, y]) => toLogo(x, y)));
+    const ring = (pts) => `M${pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`;
+    // the middle of the U and of the bowl it becomes: that letter also turns a quarter to the left on its way
+    const mid = (pts) => [0, 1].map((n) => { const v = pts.map((p) => p[n]); return (Math.min(...v) + Math.max(...v)) / 2; });
+    const c0 = mid(from[3]), c1 = mid(UX[3].map((p) => p.slice(2)));
+    const morph = (i, k) => ring(UX[i].map(([, , X, Y], n) => {
+      const [x, y] = from[i][n];
+      if (i !== 3) return [lerp(x, X, k), lerp(y, Y, k)];
+      const u = lerp(x - c0[0], c1[1] - Y, k), v = lerp(y - c0[1], X - c1[0], k), a = -k * Math.PI / 2; // both ends in the frame of the upright U
+      return [lerp(c0[0], c1[0], k) + u * Math.cos(a) - v * Math.sin(a), lerp(c0[1], c1[1], k) + u * Math.sin(a) + v * Math.cos(a)];
+    }));
+    const word = q('if', '.rl-ifw path'); word.setAttribute('d', UX.map((s) => ring(s.map(([x, y]) => [wI.x + x * wI.s, wI.b + y * wI.s]))).join(''));
+    const logoParts = qa('upix', '.rl-lg'), dot2 = q('upix', '.rl-dot2'), dot1 = q('dot', '.rl-dot'), shown = [];
     const dotAt = (el, x, y, r, col = '#000') => { el.style.transform = `translate(${f1(x - r)}px,${f1(y - r)}px)`; el.style.width = el.style.height = `${f1(r * 2)}px`; el.style.background = col; };
     const { dot0, ir, ifc, dot } = L, cx0 = W / 2, rcC = far(cx0, 540);
     const ev = L.ev, drop = 980 + ev.ty / ev.s;
     set = {
       dot(t) { const p = 1 + 0.16 * Math.exp(-(((t - 0.5) / 0.09) ** 2)); dotAt(dot1, dot0.x, dot0.y, dot0.r * p); },
       iris(t) {
-        const open = eo(sg(t, 0, 0.55)), mv = e3(sg(t, 0.1, 0.6)), full = e3(sg(t, 1.15, 1.6));
-        const x = lerp(lerp(dot0.x, ir.x, mv), cx0, full), y = lerp(lerp(dot0.y, ir.y, mv), 540, full);
-        const r = lerp(lerp(36, ir.r, open), rcC, full);
-        q('iris', '.rl-iris-c').style.clipPath = `circle(${f1(r)}px at ${f1(x)}px ${f1(y)}px)`;
-        q('iris', '.rl-iris-c .rl-nap-in').style.transform = `translate(${f1(x - cx0)}px,${f1(y - 540)}px) rotate(${f1(-50 + 10 * open)}deg)`;
+        const open = eo(sg(t, 0, 0.55)), mv = e3(sg(t, 0.1, 0.6));
+        // the dot opens into the swirl; the film then opens from the middle of that circle
+        const rc = q('iris', '.rl-iris-rc'), x = lerp(dot0.x, ir.x, mv), y = lerp(dot0.y, ir.y, mv);
+        rc.style.transform = `translate(${f1(x - ir.x)}px,${f1(y - ir.y)}px) scale(${(lerp(36, ir.r, open) / ir.r).toFixed(4)})`;
+        rc.firstElementChild.style.transform = `rotate(${f1(-70 * (1 - eo(sg(t, 0, 1.2))))}deg)`;
         const w = L.wB; q('iris', '.rl-brands').style.transform = `translateX(${f1(lerp(-w.w - 120, w.x, eo(sg(t, 0.15, 0.75))) - (w.x + w.w * 0.75) * e3(sg(t, 1.1, 1.5)))}px)`;
       },
-      nap(t) {
-        const lock = eb(sg(t, 0, 1.1)), zoom = e3(sg(t, 1.55, 2));
-        q('nap', '.rl-nap-in').style.transform = `rotate(${f1(-40 * (1 - lock))}deg) scale(${(1 + 2.4 * zoom).toFixed(3)})`;
-        S.nap.style.opacity = (1 - sg(t, 1.85, 2)).toFixed(3);
+      film(t) {
+        const o = e3(sg(t, 0, 0.45)); // opens out of the swirl's circle
+        S.film.style.clipPath = `circle(${f1(rcC * o)}px at ${f1(lerp(ir.x, cx0, o))}px ${f1(lerp(ir.y, 540, o))}px)`;
+        S.film.firstElementChild.style.opacity = (1 - sg(t, 4.15, 4.42)).toFixed(3); // the film fades to white itself; this makes it exact
+        filmAt('film', t);
+      },
+      bars(t) {
+        // the columns shoot in, odd ones from below and even ones from above, and keep scrolling the way they came
+        const b = L.bars, run = b.p * 0.24 * t;
+        cols.forEach((c, k) => {
+          const inn = (1 - eo(sg(t, k * 0.04, 1 + k * 0.04))) * (b.sh + b.p * 1.2);
+          c.style.transform = `translateY(${f1(k % 2 ? b.sh - b.rows * b.p - inn + run : inn - run)}px)`;
+        });
       },
       cx(t) {
-        CX.set(cxSvgEl, cl(sg(t, 0.1, 2.6)));
-        cxSvgEl.style.transform = `scale(${(1 + 0.6 * (1 - eo(sg(t, 0, 0.6)))).toFixed(3)})`;
+        S.cx.style.clipPath = `circle(${f1(rcC * e3(sg(t, 0, 0.45)))}px at ${f1(cx0)}px 540px)`;
+        CX.set(cxSvgEl, cl(sg(t, 0.3, 2.8)));
+        cxSvgEl.style.transform = `scale(${(1 + 0.6 * (1 - eo(sg(t, 0.2, 0.8)))).toFixed(3)})`;
       },
       lat(t) {
         if (!lat) latInit();
@@ -291,21 +321,12 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
         });
         nl.setAttribute('transform', `translate(${f1(-40 * sg(t, 0, 1.6))} ${f1(-25 * sg(t, 0, 1.6))})`);
       },
-      pw(t) {
-        S.pw.style.clipPath = `circle(${f1(lerp(0, rcC, e3(sg(t, 0, 0.45))))}px at ${f1(cx0)}px 540px)`;
-        pwSvg.style.transform = `translateY(${f1(-L.pwLift)}px) scale(${(1.08 - 0.08 * eo(sg(t, 0, 1.2))).toFixed(4)})`;
-        if (arrow) { const k = eo(sg(t, 0.35, 1.0)); arrow.style.transform = `translate(${f1(-240 * (1 - k))}px,${f1(240 * (1 - k))}px)`; arrow.style.opacity = k.toFixed(3); }
-      },
-      flap(t) {
-        cards.forEach((c, k) => {
-          const inn = eo(sg(t, k * 0.08, 0.5 + k * 0.08));
-          c.style.transform = `translateY(${f1((1 - inn) * 80)}px)`; c.style.opacity = inn.toFixed(3);
-          const tt = t - 0.45 - k * 0.1, n = Math.max(0, Math.floor(tt / 0.5)), ph = tt - n * 0.5, cur = Math.min(n, 2);
-          [...c.children].forEach((img, j) => {
-            img.style.zIndex = j === cur ? 2 : j === cur - 1 ? 1 : 0;
-            img.style.visibility = j === cur || j === cur - 1 ? 'visible' : 'hidden';
-            img.style.clipPath = j === cur && n > 0 && n <= 2 ? `inset(0 0 ${f1((1 - eo(cl(ph / 0.2))) * 100)}% 0)` : 'none';
-          });
+      posts(t) {
+        // over the blue of the scene before: the rows shoot in from both sides and keep moving
+        const { h } = L.posts;
+        rows.forEach((el, k) => {
+          const w = h * (k === 2 ? 4620 : 5040) / 400, run = Math.min(P ? 130 : 170, (w - W) / 3.6) * t, inn = (1 - eo(sg(t, k * 0.1, 0.9 + k * 0.1))) * (W + 80);
+          el.style.transform = `translateX(${f1(k % 2 ? W - w - 40 + run - inn : 40 - run + inn)}px)`;
         });
       },
       acs(t) {
@@ -326,13 +347,28 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
           img.style.transform = `translateY(${f1(-max * e3(P ? sg(t, a + 0.3, a + 1.6) : sg(t, 0.3, 3.3)))}px)`;
         });
       },
-      mg(t) {
-        const k = e3(sg(t, 0, 0.5)), a = L.mgFrom, b = L.mgTo;
-        q('mg', '.rl-mg-c').style.clipPath = rect({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k) }, 10);
-        if (P) q('mg', '.rl-mgt').style.opacity = sg(t, 0.25, 0.5).toFixed(3); // after the frame has opened, so no word is cut
-        if (P) q('mg', '.rl-mgh').style.transform = `translateY(${f1((1 - eo(sg(t, 0.1, 0.9))) * 0.16 * b.h)}px)`; // the hand rises into the frame
-        else { q('mg', '.rl-frame').style.transform = `scale(${(1 + 0.05 * e3(sg(t, 0.5, 2))).toFixed(4)})`; mgAt(q('mg', '.rl-mgi'), 0.5); }
-        mgVid('mg', t);
+      event(t) {
+        const k = e3(sg(t, 0, 0.5)), a = L.mgFrom;
+        S.event.firstElementChild.style.clipPath = rect({ x: lerp(a.x, 0, k), y: lerp(a.y, 0, k), w: lerp(a.w, W, k), h: lerp(a.h, H, k) }, 10 * (1 - k));
+        filmAt('event', t);
+      },
+      ui(t) {
+        // opens from the logo at the end of the film; the film stays below until then, its ground turns into this one
+        const k = e3(sg(t, 0, 0.5)), b = L.mgTo, g = sg(t, 0.5, 1), grow = e3(sg(t, ...UI_GROW));
+        S.ui.style.backgroundColor = k < 1 ? 'transparent' : `rgb(${[13, 23, 30].map((v) => Math.round(lerp(v, 17, g))).join(',')})`;
+        S.ui.firstElementChild.style.clipPath = rect({ x: lerp(W / 2, b.x, k), y: lerp(L.evtC, b.y, k), w: b.w * k, h: b.h * k }, 10);
+        uiWin.forEach((el, n) => {
+          const r = L.ui[n], q = L.uiSeq[n], m = n === 0 ? grow : 0;
+          const w = lerp(r.w, b.w, m), h = lerp(r.h, b.h, m);
+          el.style.cssText = `left:${f1(r.x)}px;top:${f1(r.y)}px;width:${f1(w)}px;height:${f1(h)}px;z-index:${n === 0 && m > 0 ? 2 : 1}`;
+          if (n === 0) lastAt(uiLast, w, h);
+          let cur = 0; while (cur + 1 < q.length && t >= q[cur + 1][0]) cur++;
+          [...el.children].forEach((img, j) => {
+            const o = j ? e3(sg(t, q[j][0], q[j][0] + 0.45)) : 1;
+            img.style.visibility = j === cur || j === cur - 1 ? 'visible' : 'hidden';
+            img.style.clipPath = j === cur && o < 1 ? (n === 0 ? `inset(${f1((1 - o) * 100)}% 0 0 0)` : `inset(0 0 ${f1((1 - o) * 100)}% 0)`) : 'none';
+          });
+        });
       },
       if(t) {
         // the frame rounds into a circle on the right (an inset rectangle whose corner radius reaches half its side),
@@ -343,21 +379,24 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
         const c = q('if', '.rl-if-c'); c.style.clipPath = rect({ x: cxk - w / 2, y: cyk - h / 2, w, h }, lerp(10, rr, k));
         c.style.setProperty('--ink', out.toFixed(3));
         const g = sg(t, 0, 0.45); S.if.style.backgroundColor = `rgb(${Math.round(lerp(17, 239, g))},${Math.round(lerp(17, 238, g))},${Math.round(lerp(17, 234, g))})`;
-        if (P) { // the copy leaves and the phone moves to the centre of the circle
-          const m = L.mgp; q('if', '.rl-mgt').style.opacity = (1 - sg(t, 0, 0.2)).toFixed(3);
-          q('if', '.rl-mgh').style.transform = `translate(${f1((ifc.x - a.x - m.x - PH.x * m.s) * k)}px,${f1((ifc.y - a.y - m.y - (PH.top + PH.h / 2) * m.s) * k)}px)`;
-        } else { q('if', '.rl-frame').style.transform = `scale(${(1.05 - 0.05 * k).toFixed(4)})`; mgAt(q('if', '.rl-mgi'), 0.5); }
-        mgVid('if', R.mg[1] - R.mg[0] + t);
-        const wi = L.wI; q('if', '.rl-ifw').style.transform = `translateX(${f1(lerp(-wi.w - 120, wi.x, eo(sg(t, 0.15, 0.75))) - (wi.x + wi.w + 120) * e3(sg(t, 1.3, 1.85)))}px)`;
+        lastAt(q('if', '.rl-u img'), a.w, a.h, k, ifc.x - a.x, ifc.y - a.y); // the shipping box moves into the circle
+        q('if', '.rl-ifw').style.transform = `translateX(${f1(-(wI.x + wI.w + 120) * (1 - eo(sg(t, 0.15, 0.75))))}px)`; // it stays: the next scene turns it into the logo
       },
       upix(t) {
         const go = e3(sg(t, 0, 0.65)), back = e3(sg(t, 1.7, 2.4));
         const x = lerp(lerp(ifc.x, dot.x, go), dot0.x, back), y = lerp(lerp(ifc.y, dot.y, go) - Math.sin(go * Math.PI) * 140, dot0.y, back), r = lerp(dot.r, dot0.r, back);
         dotAt(dot2, x, y, r);
-        logoParts.forEach((p, i) => { const a = 0.3 + i * 0.07, k = eo(sg(t, a, a + 0.6)), o = e3(sg(t, 1.65 + i * 0.04, 2.1 + i * 0.04)); p.style.transform = `translateY(${f1((1 - k) * 60 + o * 60)}px)`; p.style.opacity = (k * (1 - o)).toFixed(3); });
+        logoParts.forEach((p, i) => {
+          const k = e3(sg(t, i * 0.03, 0.75 + i * 0.03)), o = e3(sg(t, 1.65 + i * 0.04, 2.1 + i * 0.04));
+          if (shown[i] !== k) { shown[i] = k; p.setAttribute('d', morph(i, k)); }
+          p.style.transform = `translateY(${f1(o * 60)}px)`; p.style.opacity = (1 - o).toFixed(3);
+        });
       },
     };
   };
+
+  // a scene that left the screen: its film stops and goes back to its first frame, ready for the next loop
+  const rest = (s) => { const v = S[s].querySelector('video'); if (!v) return; v.pause(); if (v.src) v.currentTime = 0; };
 
   let cap = -1, tone = '';
   const render = (tt) => {
@@ -366,7 +405,7 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
       const on = tt >= a && tt < b;
       if (on) warmed.add(s); // a scene on screen needs no warm-up
       if (warm?.s === s) { if (!on) continue; endWarm(); } // its start has arrived
-      if (on !== !S[s].hidden) { S[s].hidden = !on; if (!on) S[s].querySelector('video')?.pause(); }
+      if (on !== !S[s].hidden) { S[s].hidden = !on; if (!on) rest(s); }
       if (on) set[s](tt - a);
     }
     let c = 0; while (c + 1 < CAP.length && tt >= CAP[c + 1][0]) c++;
@@ -394,26 +433,17 @@ export function initReel({ CX, IMG, reduce, root, video = false }) {
     const via = (src, use) => { const i = new Image(); i.src = src; jobs.push(i.decode().catch(() => {}).then(() => { if (of === gen) use(); })); };
     if (name === 'nline') { const nl = S.nline.querySelector('.rl-nl'); via(nl.dataset.href, () => nl.setAttribute('href', nl.dataset.href)); }
     if (name === 'acs') { const m = S.sys.querySelector('.rl-mask'); via(m.dataset.bg, () => { m.style.backgroundImage = `url(${m.dataset.bg})`; }); }
-    if (name === 'mg') stage.querySelectorAll('.rl-mgb').forEach((b) => via(b.dataset.bg, () => { b.style.backgroundImage = `url(${b.dataset.bg})`; }));
+    // films: enough of the file to play through; a browser that will not preload (iOS) starts from the still
+    if (FILM[name]) { const v = S[name].querySelector('video'); jobs.push(new Promise((ok) => { ['canplaythrough', 'error'].forEach((e) => v.addEventListener(e, ok, { once: true })); setTimeout(ok, 3000); v.src = v.dataset.src; })); }
     Promise.allSettled(jobs).then(() => { if (of === gen) { ready.add(name); pump(); } });
-  };
-  // the second copy of the hand video waits for the first, so it comes from the cache; the still covers both until then
-  const loadVideo = () => {
-    started.add('video');
-    const [a, b] = ['mg', 'if'].map((s) => S[s].querySelector('video')); if (!a) return;
-    const next = () => { if (!b.src) b.src = b.dataset.src; };
-    a.addEventListener('canplaythrough', next, { once: true }); a.addEventListener('error', next, { once: true });
-    a.src = a.dataset.src;
   };
   const loadAll = () => {
     GROUPS.forEach((g) => { if (!started.has(g.name)) loadGroup(g.name); });
-    started.add('video'); stage.querySelectorAll('video[data-src]').forEach((v) => { if (!v.src) v.src = v.dataset.src; });
   };
   // starts whatever is due: only while the reel runs on screen, and only after the first paint
   const pump = () => {
     if (!painted || !live()) return;
-    if (!started.has('video') && ready.has('mg') && t >= VIDEO_AT) loadVideo();
-    if ([...started].some((n) => n !== 'video' && !ready.has(n))) return;
+    if ([...started].some((n) => !ready.has(n))) return;
     // upcoming groups first; after a start mid-timeline (reduced motion, then Play) the earlier ones follow
     const tm = t % T, rest = GROUPS.filter((g) => !started.has(g.name)), g = rest.find((x) => x.at >= tm) || rest[0];
     if (g && !(g.at - tm > LEAD)) loadGroup(g.name);

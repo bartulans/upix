@@ -1,10 +1,17 @@
 <?php
 /**
- * upix contact form endpoint. Deployed as public_html/api/contact.php (PHP 8.0+, no dependencies).
+ * upix contact form endpoint. Deployed as public_html/api/contact.php (PHP 8.0+).
+ * Mail is built and sent by PHPMailer 7.5.0 (phpmailer/, unchanged copies from github.com/PHPMailer/PHPMailer).
  * Settings and secrets live outside the web root, in private/contact.config.php
  * (see contact.config.example.php).
  */
 declare(strict_types=1);
+
+use PHPMailer\PHPMailer\PHPMailer;
+
+require __DIR__ . '/phpmailer/Exception.php';
+require __DIR__ . '/phpmailer/PHPMailer.php';
+require __DIR__ . '/phpmailer/SMTP.php';
 
 // The only address this script can ever send to.
 const RECIPIENT = 'hello@upix.rs';
@@ -310,23 +317,6 @@ function markFailed(array $config, string $key, int $stamp): void
 
 /* ---------- message ---------- */
 
-/** RFC 2047 encoded words, split between characters and folded. Safe for any text in a header. */
-function encodeHeader(string $text): string
-{
-    preg_match_all('/./us', $text, $m);
-    $words = [];
-    $chunk = '';
-    foreach ($m[0] as $char) {
-        if (strlen($chunk . $char) > 39) {
-            $words[] = $chunk;
-            $chunk = '';
-        }
-        $chunk .= $char;
-    }
-    $words[] = $chunk;
-    return implode("\r\n ", array_map(static fn ($w) => '=?UTF-8?B?' . base64_encode($w) . '?=', $words));
-}
-
 /** The same sentences as compose() in src/main.js. */
 function messageText(array $d): string
 {
@@ -344,33 +334,21 @@ function messageText(array $d): string
 
 function deliver(array $config, array $d): void
 {
-    $subject = encodeHeader("Project enquiry: {$d['type']} ({$d['name']})");
-    $headers = [
-        'From: "upix website" <' . $config['from'] . '>',
-        'Reply-To: ' . encodeHeader($d['name']) . "\r\n <{$d['email']}>",
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: quoted-printable',
-    ];
-    $body = quoted_printable_encode(str_replace("\n", "\r\n", messageText($d)));
-
-    if ($config['transport'] === 'mail') {
-        if (!mail(RECIPIENT, $subject, $body, implode("\r\n", $headers), '-f' . $config['from'])) {
-            throw new RuntimeException('mail() refused the message');
-        }
-        return;
-    }
-
-    array_push(
-        $headers,
-        'To: ' . RECIPIENT,
-        'Subject: ' . $subject,
-        'Date: ' . date(DATE_RFC2822),
-        'Message-ID: <' . bin2hex(random_bytes(16)) . '@upix.rs>'
-    );
-    $mime = implode("\r\n", $headers) . "\r\n\r\n" . $body;
+    $mail = new PHPMailer(true); // every problem is an exception
+    $mail->CharSet = PHPMailer::CHARSET_UTF8;
+    $mail->Encoding = PHPMailer::ENCODING_QUOTED_PRINTABLE;
+    $mail->XMailer = ' '; // no version header
+    $mail->Hostname = 'upix.rs';
+    $mail->Timeout = TIMEOUT;
+    $mail->setFrom($config['from'], 'upix website'); // also the envelope sender, which SPF checks
+    $mail->addAddress(RECIPIENT);
+    $mail->addReplyTo($d['email'], $d['name']);
+    $mail->Subject = "Project enquiry: {$d['type']} ({$d['name']})";
+    $mail->Body = str_replace("\n", "\r\n", messageText($d)); // CRLF, or the breaks are encoded as =0A
 
     if ($config['transport'] === 'dry-run') {
+        $mail->preSend();
+        $mime = $mail->getSentMIMEMessage();
         $file = $config['storage'] . '/dry-run-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.eml';
         if (file_put_contents($file, $mime) !== strlen($mime)) {
             throw new RuntimeException('dry-run file not written');
@@ -378,90 +356,26 @@ function deliver(array $config, array $d): void
         chmod($file, 0600);
         return;
     }
-    smtpSend($config, $mime);
-}
-
-/* ---------- SMTP ---------- */
-
-function smtpSend(array $config, string $mime): void
-{
-    $s = $config['smtp'];
-    $implicit = $s['encryption'] === 'ssl';
-    // certificate and host name verification stay on; 'cafile' only adds a trusted authority file
-    $ssl = ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false, 'peer_name' => $s['host']];
-    if (!empty($s['cafile'])) {
-        $ssl['cafile'] = $s['cafile'];
-    }
-    $socket = stream_socket_client(
-        ($implicit ? 'ssl://' : 'tcp://') . $s['host'] . ':' . $s['port'],
-        $errno,
-        $error,
-        TIMEOUT,
-        STREAM_CLIENT_CONNECT,
-        stream_context_create(['ssl' => $ssl])
-    );
-    if (!$socket) {
-        throw new RuntimeException('smtp connection failed');
-    }
-    stream_set_timeout($socket, TIMEOUT);
-
-    $hello = 'EHLO upix.rs';
-    smtpRead($socket, [220], 'greeting');
-    $features = smtpCommand($socket, $hello, [250], 'EHLO');
-    if (!$implicit) {
-        smtpCommand($socket, 'STARTTLS', [220], 'STARTTLS');
-        if (stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT) !== true) {
-            throw new RuntimeException('smtp TLS handshake failed');
+    if ($config['transport'] === 'smtp') {
+        $s = $config['smtp'];
+        $mail->isSMTP();
+        $mail->Host = $s['host'];
+        $mail->Port = $s['port'];
+        $mail->SMTPSecure = $s['encryption'] === 'ssl' ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->SMTPAuth = true;
+        $mail->Username = $s['username'];
+        $mail->Password = $s['password'];
+        if (!empty($s['cafile'])) {
+            $mail->SMTPOptions = ['ssl' => ['cafile' => $s['cafile']]]; // certificate checks stay on
         }
-        $features = smtpCommand($socket, $hello, [250], 'EHLO');
-    }
-
-    if (preg_match('/^250[ -]AUTH\b.*\bPLAIN\b/mi', $features)) {
-        smtpCommand($socket, 'AUTH PLAIN ' . base64_encode("\0{$s['username']}\0{$s['password']}"), [235], 'AUTH');
     } else {
-        smtpCommand($socket, 'AUTH LOGIN', [334], 'AUTH');
-        smtpCommand($socket, base64_encode($s['username']), [334], 'AUTH user');
-        smtpCommand($socket, base64_encode($s['password']), [235], 'AUTH password');
+        $mail->isMail(); // the hosting's own mail server, no password
     }
-
-    smtpCommand($socket, "MAIL FROM:<{$config['from']}>", [250], 'MAIL');
-    smtpCommand($socket, 'RCPT TO:<' . RECIPIENT . '>', [250, 251], 'RCPT');
-    smtpCommand($socket, 'DATA', [354], 'DATA');
-    // a line starting with a dot gets a second one, so it cannot end the message early
-    smtpCommand($socket, preg_replace('/^\./m', '..', rtrim($mime, "\r\n")) . "\r\n.", [250], 'message');
-    fwrite($socket, "QUIT\r\n"); // already accepted, whatever happens now
-    fclose($socket);
-}
-
-function smtpCommand($socket, string $line, array $expect, string $step): string
-{
-    $data = $line . "\r\n";
-    while ($data !== '') {
-        $n = fwrite($socket, $data);
-        if (!$n) {
-            throw new RuntimeException("smtp write failed at $step");
-        }
-        $data = (string) substr($data, $n);
+    try {
+        $mail->send();
+    } catch (Throwable $e) {
+        // PHPMailer's own text can hold addresses: log only the transport and the server's code
+        $code = $config['transport'] === 'smtp' ? ' ' . ($mail->getSMTPInstance()->getError()['smtp_code'] ?? '') : '';
+        throw new RuntimeException('PHPMailer could not send by ' . $config['transport'] . rtrim($code));
     }
-    return smtpRead($socket, $expect, $step);
-}
-
-function smtpRead($socket, array $expect, string $step): string
-{
-    $reply = '';
-    for ($i = 0; $i < 100; $i++) {
-        $line = fgets($socket, 1024);
-        if ($line === false) {
-            throw new RuntimeException("smtp no reply at $step");
-        }
-        $reply .= $line;
-        if (preg_match('/^\d{3}(?: |\r?$)/', $line)) {
-            $code = (int) $line;
-            if (!in_array($code, $expect, true)) {
-                throw new RuntimeException("smtp $step answered $code");
-            }
-            return $reply;
-        }
-    }
-    throw new RuntimeException("smtp reply too long at $step");
 }

@@ -13,8 +13,9 @@ return [
     //   'dry-run'  nothing is sent; the message is saved as a .eml file in the storage folder.
     //              The visitor is still told it was sent, so use this for testing only,
     //              and delete the saved files afterwards (they contain personal data).
-    //   'smtp'     send through a mailbox with the settings below (recommended).
-    //   'mail'     send with PHP mail(); no password needed, but delivery is less reliable.
+    //   'mail'     PHPMailer hands the message to the hosting's own mail server; no password.
+    //              The domain's SPF record must include the hosting (see README.md).
+    //   'smtp'     PHPMailer sends through a mailbox or mail service with the settings below.
     'transport' => 'dry-run',
 
     // Sender address. It must be an @upix.rs mailbox or alias that exists on the hosting.

@@ -12,6 +12,18 @@ passwords belong only on the server.
 
 ## 2. Contact form
 
+**Automatic (current setup).** The deploy writes `private/contact.config.php`. PHPMailer sends from `website@upix.rs`
+through SiteGround's own mail server to `hello@upix.rs` (Microsoft 365); no password is needed. Two conditions:
+
+- The SPF record of upix.rs must include SiteGround (`include:_spf.mailspamprotection.com`), or Microsoft 365 may put the
+  messages in quarantine (the DMARC policy is `quarantine`).
+- SiteGround must treat mail for upix.rs as remote (MX: Microsoft 365), not deliver it to a mailbox of its own.
+
+Optional: with the GitHub secrets `CONTACT_SMTP_USER` and `CONTACT_SMTP_KEY` (Brevo SMTP login and key) PHPMailer sends
+through Brevo instead. Run the deploy workflow again after a change. A settings file made by hand is never overwritten.
+
+**By hand.**
+
 1. Make sure `hello@upix.rs` receives mail. Create a sender mailbox, for example `website@upix.rs`.
 2. Create `www/upix.rs/private/` next to `public_html`, not inside it. Permissions 700.
 3. Copy `contact.config.example.php` to `www/upix.rs/private/contact.config.php`. Permissions 600.

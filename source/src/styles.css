@@ -1232,12 +1232,17 @@ body[data-route="home"] .site-footer{padding-top:clamp(60px,7vw,100px)}
 .rl-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .rl-dot{position:absolute;left:0;top:0;border-radius:50%;background:#000;will-change:transform}
 .rl-word{position:absolute;left:0;top:50%;margin-top:-.52em;font-weight:800;letter-spacing:-.055em;line-height:1.04;white-space:nowrap;color:#000;will-change:transform}
-.rl-nap,.rl-iris-c{background:radial-gradient(circle at 50% 50%,#132a45 0,#0a1a30 45%,#03142a 100%)}
-.rl-iris-c{position:absolute;inset:0}
-.rl-nap-in{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
-.rl-turb{width:1180px;height:1180px;-webkit-mask-image:radial-gradient(circle,#000 44%,transparent 55%);mask-image:radial-gradient(circle,#000 44%,transparent 55%)}
+.rl-iris-rc{position:absolute;border-radius:50%;overflow:hidden;background:linear-gradient(170deg,#f7a02e 8%,#f58420 52%,#f0691f 94%);will-change:transform}
+.rl-iris-rc svg{display:block;width:100%;height:100%;fill:none;stroke:#000;stroke-width:20;stroke-linecap:round}
 .rl-brands{font-size:300px}
-.rl-ifw{font-size:250px}
+.rl-ifw{overflow:visible;will-change:transform}
+.rl-film,.rl-bars{background:#fff}
+.rl-tilt{position:absolute}
+.rl-col{position:absolute;top:0;will-change:transform}
+.rl-col img{position:absolute;left:0;width:100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.16))}
+.rl-event{background:transparent}
+.rl-ev-c{position:absolute;inset:0;background:#0D171E}
+.rl-evv{position:absolute;max-width:none}
 .rl-cx{background:#EEF2F2}
 .rl-cx svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 46%}
 .rl-cx .cx-o path{fill:none;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -1248,31 +1253,17 @@ body[data-route="home"] .site-footer{padding-top:clamp(60px,7vw,100px)}
 .rl-lat .l-ln{stroke-dasharray:1;stroke-dashoffset:1}
 .rl-lat .l-dk,.rl-lat .l-m{opacity:0}
 .rl-wing{transform-box:fill-box;transform-origin:15% 95%}
-.rl-pw .v-enter{transform-box:fill-box}
-.rl-pw svg{transform-origin:50% 50%}
-.rl-fl,.rl-pw{background:#2D2D2D}
-.rl-card{position:absolute;top:262px;width:480px;height:525px;border-radius:6px;overflow:hidden;background:#3a3a3a}
-.rl-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl-posts{background:transparent}
+.rl-row{position:absolute;left:0;width:auto;max-width:none;will-change:transform}
 .rl-acs img{transform-origin:50% 50%}
 .rl-mask{font-size:440px;left:40px;padding:0 .12em .24em 0;color:transparent;background-size:1920px 1080px;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text}
 .rl-win{background:#111}
 .rl-w{position:absolute;top:60px;width:580px;height:960px;overflow:hidden;background:#fff}
 .rl-w img{display:block;width:100%;height:auto;will-change:transform}
-.rl-mg{background:#111}
-.rl-mg-c{position:absolute;inset:0}
-.rl-frame{position:absolute;display:block;object-fit:cover;object-position:50% 0%;transform-origin:72% 40%}
-.rl-mgf{overflow:hidden}
-.rl-mgi{position:absolute}
-.rl-mgi img{position:absolute;inset:0;width:100%;height:100%}
-.rl-mgv{position:absolute;left:49.48%;top:3.9%;width:65.73%;height:auto;aspect-ratio:1230/1080}
-/* portrait composition: the site's gradient (MG_BG in data.js), its logo and headline, then the hand; the video sits exactly on the still */
-.rl-mgp{background:linear-gradient(150deg,#7347f5 0%,#ba55e4 19%,#d166df 32%,#eb73d2 44%,#f07ac2 51%,#fc88b2 63%,#fe8da3 71%,#ff9591 77%,#ffa085 84%,#ffa87a 100%)}
-.rl-mgt{position:absolute;inset:0}
-.rl-mgt img{position:absolute;height:auto}
-.rl-mgh{position:absolute}
-.rl-mgh img{position:absolute;inset:0;width:100%;height:100%}
-.rl-mgh .rl-mgv{left:1%;top:10%;width:auto;height:90%}
-.rl-mgb{position:absolute;left:72.92%;top:3.15%;width:13.54%;height:6.68%;border-radius:4.6%/16.7%;background-size:738.5% 1497.2%;background-position:84.34% 3.38%}
+/* interface screens: each window holds its screens on top of each other, showing the top left of each */
+.rl-ui{background:transparent}
+.rl-u{position:absolute;overflow:hidden;border-radius:10px;background:#fff}
+.rl-u img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 0;transform-origin:0 0}
 .rl-if-c{position:absolute;inset:0}
 .rl-if-c::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--ink,0)}
 

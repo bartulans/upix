@@ -66,6 +66,7 @@ function upixPages() {
       emit('sitemap.xml', sitemap());
       emit('.htaccess', text('server/.htaccess'));
       emit('api/contact.php', text('server/contact.php'));
+      for (const f of ['PHPMailer.php', 'SMTP.php', 'Exception.php', 'LICENSE']) emit(`api/phpmailer/${f}`, text(`server/phpmailer/${f}`));
     },
   };
 }

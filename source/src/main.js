@@ -388,6 +388,25 @@ const cvLoops = (() => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   list.querySelectorAll('.project').forEach((el) => io.observe(el));
   cvLoops.scan(list);
+  // a slight parallax: every picture drifts inside its frame, and in the grid neighbouring cards scroll at slightly
+  // different speeds (LIFT, px at the edges of the screen). Nothing moves on its own, or with reduced motion
+  const LIFT = [14, -26, -14, 26], one = matchMedia('(max-width:820px)');
+  const cards = [...list.children].map((el, i) => ({ el, m: el.querySelector('.p-media'), lift: LIFT[i % 4], y: 0 }));
+  const drift = () => {
+    if (document.body.dataset.route !== 'home') return;
+    const still = motion.still(), vh = innerHeight;
+    const at = cards.map((c) => { const r = c.m.getBoundingClientRect(); return [r.top - c.y, r.height]; }); // read all, then write
+    cards.forEach((c, i) => {
+      const [top, h] = at[i];
+      if (!still && (top > vh + 200 || top + h < -200)) return;
+      const p = still ? 0 : Math.max(-1, Math.min(1, (top + h / 2 - vh / 2) / ((vh + h) / 2))); // 1 below, 0 centre, -1 above
+      c.y = one.matches ? 0 : p * c.lift;
+      c.el.style.setProperty('--cy', `${c.y.toFixed(1)}px`);
+      c.m.style.setProperty('--py', `${(-p * h * 0.036).toFixed(1)}px`);
+    });
+  };
+  onScroll(drift);
+  document.addEventListener('upix:motion', drift);
 }
 
 /* ---------- type band: the two lines slide in opposite directions with the scroll, and rest when the page rests ---------- */

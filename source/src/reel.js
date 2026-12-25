@@ -1,4 +1,4 @@
-// upix Showreel "Six Sides": one continuous 48.9 s take at 120 BPM that loops without a seam, played full screen in the
+// upix Showreel "Six Sides": one continuous 51.2 s take at 120 BPM that loops without a seam, played full screen in the
 // homepage hero. It opens with reChocolize (word, film, bar range);
 // then the thread is the hexagon shared by upix logistics identities (CAAPA package, AERO lattice,
 // Evol. cube); it opens into diagonals (NLINE and its posts) and circles (ACS), then into interfaces (websites, product screens)
@@ -11,7 +11,7 @@ import { AE_PAT } from './ae-brand.js';
 import { EV_BULL, EV_CUBE } from './ev-brand.js';
 import { UX, UX_W, UX_CAP } from './reel-morph.js';
 
-const T = 48.9, H = 1080;
+const T = 51.2, H = 1080;
 const cl = (v) => Math.max(0, Math.min(1, v));
 const sg = (t, a, b) => cl((t - a) / (b - a));
 const e3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
@@ -25,12 +25,12 @@ const f1 = (v) => v.toFixed(1);
 const RC_LINE = 'M165 38C176 62 198 86 232 86C262 86 273 72 269 48C263 14 232-40 172-44C104-48 50-14 55 54C60 128 118 206 218 213.5C300 217 350 160 346 92C343 40 318-8 284-44';
 
 // caption: project on screen
-const CAP = [[0, 'upix'], [1, 'reChocolize'], [10.5, 'CAAPA'], [13.2, 'AERO'], [16.8, 'Evol.'], [19.8, 'NLINE'], [24, 'ACS'], [27.4, 'Websites'], [30.6, 'Minglo'], [36.8, 'TIACA'], [38.6, 'KEBA'], [40, 'Jugoplastika'], [41.4, 'mySendle'], [46.5, 'upix']];
+const CAP = [[0, 'upix'], [1, 'reChocolize'], [10.5, 'CAAPA'], [13.2, 'AERO'], [16.8, 'Evol.'], [19.8, 'NLINE'], [24, 'ACS'], [27.4, 'Websites'], [30.6, 'Minglo'], [36.8, 'TIACA'], [38.6, 'KEBA'], [40, 'Jugoplastika'], [41.4, 'mySendle'], [44.1, 'Rentimo'], [45.5, 'Jugoplastika'], [48.8, 'upix']];
 // text tone behind the hero copy at the bottom of the frame: d = dark scene (white copy), l = light scene (ink copy),
 // ld = split scene: light behind the copy, dark behind the controls (AERO, whose cut runs between them);
 // x = an edge crosses the copy (AERO's dark plane), so the copy inverts against it (black and white only, as in the header).
 // Most changes fall on a cut, so the copy changes colour in .15 s (styles.css) and never lags behind the picture
-const TONE = [[0, 'l'], [14.25, 'ld'], [16.8, 'd'], [25.8, 'l'], [27.4, 'd'], [44.75, 'l']];
+const TONE = [[0, 'l'], [14.25, 'ld'], [16.8, 'd'], [25.8, 'l'], [27.4, 'd'], [47.05, 'l']];
 // the still shown with reduced motion: the Evol. bull on its cube field
 const STILL = 19.5;
 // scene ranges [start, end) in seconds; overlaps let the next scene sit on top of the last (R, below)
@@ -40,16 +40,19 @@ const BARS = ['stevia', 'dark', 'darkorange', 'wildcherry', 'hazelnut', 'whiteva
 const FILM = { film: 'rechocolize/reel-film', event: 'minglo/reel-event' }, VID_END = 4.48, EVT_LOGO = 627;
 // the bars lean like the slanted sides of the CAAPA hexagon that follows (32 degrees from vertical)
 const TILT = -32;
+// NLINE: the plain blue of its key art, behind the posts
+const NL_BLUE = '#054799';
 // interface screens: [seconds into the scene, main window, side window, side window]; each wipes over the one before it.
-// The last one grows to the full frame, whose shipping box (UI_BOX, in its 1539 x 784 pixels) then fills the closing circle
+// The last one grows to the full frame, whose 68% ring (UI_BOX: centre and radius, in its 2000 x 1422 pixels) then fills the closing circle
 const UI = [[0, 'minglo-calendar', 'minglo-checkin', 'minglo-attendees'], [1.9, 'tiaca-dashboard', 'tiaca-login', 'tiaca-geomeet'], [2.8, 'tiaca-network'],
   [3.7, 'keba-wheels', 'keba-jobs', 'keba-drive'], [5.1, 'jugoplastika-floor', 'jugoplastika-status', 'jugoplastika-teams'],
-  [6.5, 'mysendle-shipments', 'mysendle-dashboard', 'mysendle-info'], [7.4, '', '', 'mysendle-dropoff'], [8.45, 'mysendle-send']];
-const UI_GROW = [8.8, 9.35], UI_W = 1539, UI_H = 784, UI_BOX = [712, 335];
-const R = { dot: [0, 1], iris: [1, 2.65], film: [2.15, 6.6], bars: [6.6, 10.7], cx: [10.2, 13.2], lat: [13.2, 16.8], evol: [16.8, 20.8], nline: [19.8, 24.45], posts: [21, 24.45], acs: [24, 25.8], sys: [25.8, 27.4], win: [27.4, 31], event: [30.4, 35.45], ui: [34.9, 44.5], if: [44.5, 46.5], upix: [46.5, 48.9] };
+  [6.5, 'mysendle-shipments', 'mysendle-dashboard', 'mysendle-info'], [7.4, '', '', 'mysendle-dropoff'], [8.2, 'mysendle-send'],
+  [9.2, 'rentimo-dashboard', 'rentimo-map', 'rentimo-index'], [10.6, 'jugoplastika-production']];
+const UI_GROW = [11, 11.55], UI_W = 2000, UI_H = 1422, UI_BOX = [597.5, 582.5, 87];
+const R = { dot: [0, 1], iris: [1, 2.65], film: [2.15, 6.6], bars: [6.6, 10.7], cx: [10.2, 13.2], lat: [13.2, 16.8], evol: [16.8, 20.8], nline: [19.8, 24.45], posts: [21, 24.45], acs: [24, 25.8], sys: [25.8, 27.4], win: [27.4, 31], event: [30.4, 35.45], ui: [34.9, 46.8], if: [46.8, 48.8], upix: [48.8, 51.2] };
 // media by scene group, in scene order. A group loads and decodes LEAD seconds before its first scene, one group at a
 // time; if it is still not ready the reel holds the complete frame before it, HOLD_MAX ms at most
-const GROUPS = [['film', ['film']], ['bars', ['bars']], ['nline', ['nline']], ['posts', ['posts']], ['acs', ['acs', 'sys']], ['win', ['win']], ['event', ['event']], ['ui', ['ui', 'if']]]
+const GROUPS = [['film', ['film']], ['bars', ['bars']], ['posts', ['posts']], ['acs', ['acs', 'sys']], ['win', ['win']], ['event', ['event']], ['ui', ['ui', 'if']]]
   .map(([name, scenes]) => ({ name, scenes, at: R[scenes[0]][0] }));
 const GROUP_OF = Object.fromEntries(GROUPS.flatMap((g) => g.scenes.map((s) => [s, g.name])));
 const LEAD = 14, HOLD_MAX = 4000;
@@ -153,7 +156,6 @@ export function initReel({ CX, IMG, reduce, root }) {
       <path fill="${C.left}" d="M${f1(cx - C.hw)} ${f1(cy)}V${f1(cy + C.side)}L${f1(cx)} ${f1(cy + C.foot)}V${f1(cy + C.dn)}Z"/>
       <path fill="${C.right}" d="M${f1(cx)} ${f1(cy + C.dn)}L${f1(cx + C.hw)} ${f1(cy)}V${f1(cy + C.side)}L${f1(cx)} ${f1(cy + C.foot)}Z"/>
       <path fill="${C.top}" d="M${f1(cx - C.hw)} ${f1(cy)}L${f1(cx)} ${f1(cy + C.dn)}L${f1(cx + C.hw)} ${f1(cy)}L${f1(cx)} ${f1(cy - C.up)}Z"/></g>`).join('');
-    const nlW = Math.max(2040, W + 120), nlH = nlW * 1360 / 2040, nlX = Math.min(-60, (1920 - W) / 2 - 60);
     const big = media.clientWidth * Math.min(2, devicePixelRatio || 1) > 1400;
     const film = (s, img, box) => `${im(`${FILM[s]}-still.webp`, img, box)}<video class="${img}" style="${box}" data-src="${IMG}${FILM[s]}-${big ? 1600 : 1280}.mp4" muted playsinline preload="auto"></video>`;
     // a: full picture down to here, b: gone (or down to `low`) by here; top: also clear of the header
@@ -161,7 +163,7 @@ export function initReel({ CX, IMG, reduce, root }) {
     const b = L.bars, e = L.evt, evtBox = `left:${f1(e.x)}px;top:${f1(e.y)}px;width:${f1(e.w)}px;height:${f1(e.h)}px`;
     // interface screens per window; portrait has two windows, the lower one takes both side screens in turn
     const col = (n) => UI.filter((u) => u[n]).map((u) => [u[0] + (n === 1 ? 0 : (n - 1) * 0.1), u[n]]);
-    L.uiSeq = P ? [col(1), [...col(2), ...col(3).map(([a, f]) => [a + (f.startsWith('minglo') ? 0.95 : 0.7), f])].filter(([a]) => a < 8.4).sort((a, b) => a[0] - b[0])] : [col(1), col(2), col(3)];
+    L.uiSeq = P ? [col(1), [...col(2), ...col(3).map(([a, f]) => [a + (f.startsWith('minglo') ? 0.95 : 0.7), f])].filter(([a]) => a < 10.5).sort((a, b) => a[0] - b[0])] : [col(1), col(2), col(3)];
     const screens = L.uiSeq.map((q, k) => `<div class="rl-u">${q.map(([, f]) => im(`ui/${f}-${k === 0 && big ? 'l' : 's'}.webp`)).join('')}</div>`).join('');
     const { logo } = L, box = (r, k) => `left:${f1(r.x)}px;top:${f1(r.y)}px;width:${f1(r.w)}px;height:${f1(r.h)}px;z-index:${k + 1}`;
     media.innerHTML = `<div class="rl" aria-hidden="true" style="width:${W}px;height:${H}px">
@@ -174,15 +176,14 @@ export function initReel({ CX, IMG, reduce, root }) {
     <div class="rl-s" data-s="evol"><svg class="rl-full" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${C.bg}"/>
       <g transform="translate(${f1(tx)} ${f1(ty)}) scale(${s.toFixed(4)})">${cubeSvg}
       <g class="rl-bull"><svg x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" viewBox="0 0 ${B.w} ${B.h}" overflow="visible">${B.d.map((d, i) => `<path${i === 1 ? ' class="rl-wing"' : ''} fill="${B.fill}" d="${d}"/>`).join('')}</svg></g></g></svg></div>
-    <div class="rl-s" data-s="nline"><svg class="rl-full" viewBox="${f1((1920 - W) / 2)} 0 ${W} ${H}"><defs><clipPath id="rl-pills">${[0, 1, 2].map(() => '<rect class="rl-pill" rx="0" width="2800" height="10"/>').join('')}</clipPath></defs>
-      <image class="rl-nl" href="" data-href="${IMG}nline/card-home-1440.webp" x="${f1(nlX)}" y="${f1(-80 - (nlH - 1360) / 2)}" width="${f1(nlW)}" height="${f1(nlH)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rl-pills)"/></svg></div>
+    <div class="rl-s" data-s="nline"><svg class="rl-full" viewBox="${f1((1920 - W) / 2)} 0 ${W} ${H}" fill="${NL_BLUE}">${[0, 1, 2].map(() => '<rect class="rl-pill" rx="0" width="2800" height="10"/>').join('')}</svg></div>
     <div class="rl-s rl-posts" data-s="posts">${[1, 2, 3].map((n, k) => im(`nline/reel-row${n}.webp`, 'rl-row', `top:${f1(L.top + k * (L.posts.h + L.posts.gap))}px;height:${f1(L.posts.h)}px`)).join('')}</div>
     <div class="rl-s rl-acs" data-s="acs">${im('acs/objects-1920.webp', 'rl-cover')}</div>
     <div class="rl-s rl-sys" data-s="sys"><b class="rl-word rl-mask"${P ? ' style="margin-top:-1.04em"' : ''} data-bg="${IMG}acs/objects-1920.webp">Design${P ? '<br>' : ' '}systems</b></div>
     <div class="rl-s rl-win" data-s="win">${['aero/web-home-845.webp', 'caapa/web-home-1440.webp', 'aero/web-member-1260.webp'].map((src, k) => `<div class="rl-w" style="${box(L.wins[k], k)}">${im(src)}</div>`).join('')}</div>
     <div class="rl-s rl-event" data-s="event"><div class="rl-ev-c"><div class="rl-full" style="${P ? fade(L.textTop - 130, L.textTop + 20) : fade(L.textTop - 190, L.textTop + 20, 0.3)}">${film('event', 'rl-evv', evtBox)}</div></div></div>
     <div class="rl-s rl-ui" data-s="ui"><div class="rl-full">${screens}</div></div>
-    <div class="rl-s rl-if" data-s="if"><svg class="rl-full rl-ifw" viewBox="0 0 ${W} ${H}"><path/></svg><div class="rl-if-c"><div class="rl-u" style="${box(L.mgTo, 0)}">${im(`ui/mysendle-send-${big ? 'l' : 's'}.webp`)}</div></div></div>
+    <div class="rl-s rl-if" data-s="if"><svg class="rl-full rl-ifw" viewBox="0 0 ${W} ${H}"><path/></svg><div class="rl-if-c"><div class="rl-u" style="${box(L.mgTo, 0)}">${im(`ui/jugoplastika-production-${big ? 'l' : 's'}.webp`)}</div></div></div>
     <div class="rl-s" data-s="upix"><svg class="rl-full" viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(logo.x)} ${f1(logo.y)}) scale(${logo.k.toFixed(5)}) translate(-29.38 -18.68)">${UX.map(() => '<path class="rl-lg"/>').join('')}</g></svg><i class="rl-dot rl-dot2"></i></div>
   </div>`;
     stage = media.querySelector('.rl');
@@ -220,8 +221,8 @@ export function initReel({ CX, IMG, reduce, root }) {
 
   // the last screen covers a w x h window from its top left corner (portrait: with the shipping box in the middle);
   // k 1 moves the box to the point (x, y) of that window
-  const lastAt = (el, w, h, k = 0, x = 0, y = 0) => {
-    const s = Math.max(w / UI_W, h / UI_H), bx = UI_BOX[0] * s, ox = P ? -Math.max(0, Math.min(UI_W * s - w, bx - w / 2)) : 0;
+  const lastAt = (el, w, h, k = 0, x = 0, y = 0, rr = 0) => {
+    const s0 = Math.max(w / UI_W, h / UI_H), s = lerp(s0, 0.76 * rr / UI_BOX[2], k), bx = UI_BOX[0] * s, ox = P ? -Math.max(0, Math.min(UI_W * s - w, bx + UI_BOX[2] * s + 20 - w)) : 0;
     el.style.cssText = `width:${f1(UI_W * s)}px;height:${f1(UI_H * s)}px;transform:translate(${f1(lerp(ox, x - bx, k))}px,${f1(lerp(0, y - UI_BOX[1] * s, k))}px)`;
   };
   // a film follows the timeline: plays while the reel plays, holds the exact frame when paused or seeked
@@ -241,7 +242,7 @@ export function initReel({ CX, IMG, reduce, root }) {
     };
     const cxSvgEl = q('cx', 'svg');
     const cubeEls = qa('evol', '.rl-cube'), bull = q('evol', '.rl-bull'), wing = q('evol', '.rl-wing');
-    const pills = qa('nline', '.rl-pill'), nl = q('nline', '.rl-nl');
+    const pills = qa('nline', '.rl-pill');
     const rows = qa('posts', '.rl-row'), uiWin = qa('ui', '.rl-u'), uiLast = uiWin[0].lastElementChild;
     const cols = qa('bars', '.rl-col'), wins = qa('win', '.rl-w');
     // UI/UX -> upix, in logo coordinates (the group in the upix scene); k 0 = the word where the UI/UX scene left it
@@ -319,7 +320,6 @@ export function initReel({ CX, IMG, reduce, root }) {
           p.setAttribute('height', f1(h)); p.setAttribute('width', f1(2800 + 2400 * grow + W)); p.setAttribute('rx', f1(lerp(lanes[i][1] / 2, 0, grow)));
           p.setAttribute('transform', `translate(${f1(x0)} ${f1(y0)}) rotate(32) translate(0 ${f1(-h / 2)})`);
         });
-        nl.setAttribute('transform', `translate(${f1(-40 * sg(t, 0, 1.6))} ${f1(-25 * sg(t, 0, 1.6))})`);
       },
       posts(t) {
         // over the blue of the scene before: the rows shoot in from both sides and keep moving
@@ -379,7 +379,7 @@ export function initReel({ CX, IMG, reduce, root }) {
         const c = q('if', '.rl-if-c'); c.style.clipPath = rect({ x: cxk - w / 2, y: cyk - h / 2, w, h }, lerp(10, rr, k));
         c.style.setProperty('--ink', out.toFixed(3));
         const g = sg(t, 0, 0.45); S.if.style.backgroundColor = `rgb(${Math.round(lerp(17, 239, g))},${Math.round(lerp(17, 238, g))},${Math.round(lerp(17, 234, g))})`;
-        lastAt(q('if', '.rl-u img'), a.w, a.h, k, ifc.x - a.x, ifc.y - a.y); // the shipping box moves into the circle
+        lastAt(q('if', '.rl-u img'), a.w, a.h, k, ifc.x - a.x, ifc.y - a.y, rr); // the ring moves into the circle
         q('if', '.rl-ifw').style.transform = `translateX(${f1(-(wI.x + wI.w + 120) * (1 - eo(sg(t, 0.15, 0.75))))}px)`; // it stays: the next scene turns it into the logo
       },
       upix(t) {
@@ -429,9 +429,8 @@ export function initReel({ CX, IMG, reduce, root }) {
     started.add(name);
     const of = gen, { scenes } = GROUPS.find((g) => g.name === name);
     const jobs = scenes.flatMap((s) => [...S[s].querySelectorAll('img[data-src]')].map((el) => { el.src = el.dataset.src; return el.decode(); }));
-    // the SVG image and the CSS backgrounds have no decode of their own: decode the file first, then hand it over
+    // the CSS backgrounds have no decode of their own: decode the file first, then hand it over
     const via = (src, use) => { const i = new Image(); i.src = src; jobs.push(i.decode().catch(() => {}).then(() => { if (of === gen) use(); })); };
-    if (name === 'nline') { const nl = S.nline.querySelector('.rl-nl'); via(nl.dataset.href, () => nl.setAttribute('href', nl.dataset.href)); }
     if (name === 'acs') { const m = S.sys.querySelector('.rl-mask'); via(m.dataset.bg, () => { m.style.backgroundImage = `url(${m.dataset.bg})`; }); }
     // films: enough of the file to play through; a browser that will not preload (iOS) starts from the still
     if (FILM[name]) { const v = S[name].querySelector('video'); jobs.push(new Promise((ok) => { ['canplaythrough', 'error'].forEach((e) => v.addEventListener(e, ok, { once: true })); setTimeout(ok, 3000); v.src = v.dataset.src; })); }

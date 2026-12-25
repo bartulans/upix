@@ -2,8 +2,11 @@
 import { PW_BRAND } from './pw-brand.js';
 import { RT_BRAND } from './rt-brand.js';
 import { AE_WORD, AE_WORD_M } from './ae-brand.js';
-// Homepage Selected Work: the five projects shown, in this order (all projects stay on the Work page).
-export const homeOrder = ['nline', 'equation', 'evol', 'minglo', 'nap'];
+// Homepage Selected Work: all projects, in this order. The first five have their own places in the grid; the rest
+// follow a pattern of six (tall + wide, wide + tall, tall + tall; see .project in styles.css), so keep the shapes in step.
+export const homeOrder = ['nline', 'equation', 'evol', 'minglo', 'nap',
+  'acs', 'caapa', 'rechocolize', 'turkombi', 'nettvia', 'rentimo',
+  'napprive', 'oceanx', 'aero', 'priority', 'nordix', 'own'];
 // Studio featured projects slider, in this order (covers from covers, port 3:4).
 export const studioFeatured = ['minglo', 'equation', 'turkombi', 'nettvia', 'priority', 'acs'];
 // Next project: a curated map by industry, services and visual identity (not the publishing order).
@@ -55,7 +58,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/rentimo/",
-  "sizes": "(max-width:820px) 78vw, 25vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "evol",
@@ -91,7 +94,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/oceanx/",
-  "sizes": "(max-width:820px) 78vw, 34vw"
+  "sizes": "(max-width:820px) 92vw, 58vw"
  },
  {
   "id": "caapa",
@@ -117,7 +120,7 @@ export const projects = [
   ],
   "url": "https://own.solutions/",
   "case": "/work/own/",
-  "sizes": "(max-width:820px) 78vw, 34vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "nordix",
@@ -130,7 +133,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/nordix/",
-  "sizes": "(max-width:820px) 92vw, 42vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "nettvia",
@@ -142,7 +145,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/nettvia/",
-  "sizes": "(max-width:820px) 92vw, 50vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "equation",
@@ -179,7 +182,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/napprive/",
-  "sizes": "(max-width:820px) 92vw, 30vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "acs",
@@ -191,7 +194,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/acs/",
-  "sizes": "(max-width:820px) 92vw, 40vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "nap",
@@ -216,7 +219,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/rechocolize/",
-  "sizes": "(max-width:820px) 92vw, 55vw"
+  "sizes": "(max-width:820px) 92vw, 58vw"
  },
  {
   "id": "turkombi",
@@ -227,7 +230,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/turkombi/",
-  "sizes": "(max-width:820px) 92vw, 40vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  },
  {
   "id": "nline",
@@ -253,7 +256,7 @@ export const projects = [
   ],
   "url": null,
   "case": "/work/priority/",
-  "sizes": "(max-width:820px) 92vw, 47vw"
+  "sizes": "(max-width:820px) 92vw, 34vw"
  }
 ];
 // Montage order pairs related frames; hold = ms on screen before a hard cut.
@@ -365,9 +368,9 @@ export const covers = {
     alt: 'A white OceanX arrow pointing up and right on deep ocean blue, with its long shadow',
     port: F('oceanx', 'work-port', [[480, 640], [720, 960]]),
     land: F('oceanx', 'work-land', [[800, 600], [960, 720]]),
-    home: { ratio: '4/3', img: F('oceanx', 'card-home', [[800, 600], [1280, 960]]), alt: 'White OceanX arrows climbing diagonally towards a large arrow pointing up and right on deep ocean blue, with the white OceanX logo' },
+    home: { ratio: '4/3', img: F('oceanx', 'work-land', [[800, 600], [960, 720]]) }, // the still of its motion layer
     case: { img: F('oceanx', 'cover', [[480, 800], [960, 1600]]), alt: 'White arrows climbing towards a large arrow pointing up and right on deep ocean blue, a white cross and a teal square below, with the white OceanX logo', bg: '#015471', wide: 'land', clear: true, fp: { p: '0% 50%' } },
-    anim: { img: { port: 'oceanx/work-port-motion.webp', land: 'oceanx/work-land-motion.webp' } },
+    anim: { img: { port: 'oceanx/work-port-motion.webp', land: 'oceanx/work-land-motion.webp', home: 'oceanx/work-land-motion.webp' } },
   },
   nordix: {
     alt: 'Two attendees in conversation at a Nordix Cross-Border Forum meeting table, in navy duotone, cut by the Nordix X: its diagonal bar opens a window onto the colour photograph between a yellow and a red cut piece',
